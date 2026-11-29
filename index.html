@@ -21,27 +21,26 @@
 <!-- 1. INICIO -->
 <section class="hero" id="inicio">
   <div class="contenedor">
-    <div class="hero-tarjeta">
+    <div class="hero-titulo" data-velocidad="0.45">
       <span class="etiqueta">Libros infantiles católicos</span>
       <h1>Libros para <span class="brilla">colorear y cantar</span> la vida de los santos</h1>
-      <p class="sub">Para niños de 3 a 9 años. Aprenden quiénes fueron los santos mientras pintan y cantan en familia.</p>
-      <ul class="incluye">
-        <li><span class="check">✓</span>La historia del santo, ilustrada y fácil de entender</li>
-        <li><span class="check">✓</span>16 dibujos para colorear (36 páginas)</li>
-        <li><span class="check">✓</span>Una canción original: escanean el código QR y la escuchan</li>
-      </ul>
-      <p class="precio-linea">Cada libro: <strong>$15.000</strong></p>
-      <div class="ctas">
-        <a class="btn btn-principal" href="#libros">Ver los 6 libros</a>
-        <a class="btn btn-wa" id="waHero" target="_blank" rel="noopener"></a>
-      </div>
-      <div class="confianza">
-        <span>📦 Envíos en Colombia</span>
-        <span>🎨 Colorea gratis en línea</span>
-        <span>💛 Nacimos de la historia de Juanita</span>
-      </div>
-      <div class="desliza"><span>↓</span> Desliza hacia abajo y mira la animación</div>
+      <p class="sub">Para niños de 3 a 9 años. Aprenden quiénes fueron los santos mientras pintan y cantan en familia. 📦 Envíos a toda Colombia.</p>
     </div>
+    <div class="hero-barra" data-velocidad="0.15">
+      <ul class="hero-incluye">
+        <li><span class="ico-c c1">📖</span><div><b>Su historia</b><small>ilustrada y fácil</small></div></li>
+        <li><span class="ico-c c2">🖍️</span><div><b>16 dibujos</b><small>para colorear</small></div></li>
+        <li><span class="ico-c c3">🎵</span><div><b>Su canción</b><small>con código QR</small></div></li>
+      </ul>
+      <div class="hero-compra">
+        <div class="hero-precio"><small>Cada libro</small><strong>$15.000</strong></div>
+        <div class="ctas">
+          <a class="btn btn-principal" href="#libros">Ver los libros</a>
+          <a class="btn btn-wa" id="waHero" target="_blank" rel="noopener"></a>
+        </div>
+      </div>
+    </div>
+    <div class="desliza" data-velocidad="0.05"><span>↓</span> Desliza y mira la animación</div>
   </div>
 </section>
 
@@ -167,22 +166,34 @@
       <p class="intro">Colorea en línea mientras escuchas la canción, o únete a nuestro grupo de familias.</p>
     </div>
     <div class="dos-col">
-      <div class="tarjeta">
-        <h3>🖍️ Colorea en línea</h3>
-        <p>Elige un santo, pon su canción y pinta su dibujo desde el celular o el computador. Al terminar, guarda tu dibujo.</p>
-        <ul id="listaColorear"></ul>
-        <a class="btn btn-principal" href="libro.html?s=carlo#colorear">Empezar a colorear</a>
+      <div class="tarjeta colorea">
+        <a class="demo-pintar" href="libro.html?s=carlo#colorear" aria-label="Colorear a San Carlo Acutis">
+          <span class="demo-color"></span>
+          <img src="assets/laminas/carlo-01.png" alt="Dibujo de San Carlo Acutis para colorear" loading="lazy">
+          <span class="demo-balde" aria-hidden="true">🪣</span>
+          <span class="demo-sello">🎵 Con su canción</span>
+        </a>
+        <h3><span class="h-ico">🖍️</span> Colorea en línea</h3>
+        <p>Elige un santo, su canción empieza sola y pintas tocando el dibujo, desde el celular o el computador. Al terminar, guardas tu dibujo.</p>
+        <div class="avatares" id="listaColorear"></div>
+        <a class="btn btn-principal btn-grande" href="libro.html?s=carlo#colorear">🎨 Empezar a colorear</a>
       </div>
       <div class="tarjeta club" id="club">
-        <h3>💬 Club de Pequeños Lectores</h3>
-        <p>Un grupo de WhatsApp gratuito para familias.</p>
+        <h3><span class="h-ico">💬</span> Club de Pequeños Lectores</h3>
+        <p>Un grupo de WhatsApp gratuito para familias. Así se ve:</p>
+        <div class="chat" aria-hidden="true">
+          <div class="chat-cab"><img id="chatLogo" alt=""><div><b>Club de Pequeños Lectores</b><small>Editorial Juanita · familias</small></div></div>
+          <div class="burbuja b1">📖 <b>Historia de la semana:</b> San Martín y los animalitos</div>
+          <div class="burbuja b2">🖍️ <b>Nueva lámina</b> para colorear este fin de semana</div>
+          <div class="burbuja b3">🎉 ¡Ustedes se enteran primero de los nuevos libros!</div>
+        </div>
         <ul>
           <li>✓ Historias de santos cada semana</li>
           <li>✓ Láminas nuevas para colorear</li>
           <li>✓ Te avisamos primero de los nuevos libros</li>
         </ul>
         <div class="botones">
-          <a class="btn btn-wa" id="waClub" target="_blank" rel="noopener">Unirme gratis</a>
+          <a class="btn btn-blanco btn-grande latido" id="waClub" target="_blank" rel="noopener">Unirme gratis</a>
           <a class="btn btn-ig" id="igClub" target="_blank" rel="noopener">Instagram</a>
         </div>
       </div>
@@ -222,7 +233,7 @@ document.getElementById("imgJuanita").src = A + "foto-juanita.jpg";
 document.getElementById("imgFior").src = A + "fiorecillas-front.jpg";
 
 const enlace = (id, href, html) => { const el = document.getElementById(id); el.href = href; if (html) el.innerHTML = html; };
-enlace("waHero", waLink("Hola, quiero información sobre los libros de santos"), ICONO_WA + " Pedir por WhatsApp");
+enlace("waHero", waLink("Hola, quiero información sobre los libros de santos"), ICONO_WA + " Pedir");
 enlace("waCombo", waLink("Hola, quiero pedir la Colección Completa de 6 libros de santos ($90.000)"), ICONO_WA + " ¡Quiero la colección!");
 
 /* Lluvia de chispas cuando aparece la oferta */
@@ -237,7 +248,6 @@ if (!sinMovimiento && "IntersectionObserver" in window) {
   }, { threshold: 0.45 }).observe(oferta);
 }
 enlace("waFior", waLink("Hola, quiero pedir el libro Fiorecillas de los Santos Tomo 1 ($40.000)"));
-enlace("waClub", waLink("Hola, quiero unirme al Club de Pequeños Lectores de Editorial Juanita"));
 enlace("igHistoria", IG, ICONO_IG + " Sigue su historia");
 enlace("igBanda", IG, ICONO_IG + " Seguir en Instagram");
 enlace("igClub", IG, ICONO_IG + " Instagram");
@@ -266,7 +276,9 @@ document.getElementById("lista-libros").innerHTML = LIBROS.map(l => `
   </article>`).join("");
 
 document.getElementById("listaColorear").innerHTML = LIBROS.map(l =>
-  `<li>✓ <a href="libro.html?s=${l.id}#colorear">${l.nombre}</a></li>`).join("");
+  `<a class="avatar" href="libro.html?s=${l.id}#colorear" style="--c:${l.color}"><img src="${A}${l.img}" alt="" loading="lazy"><span>${l.nombre.replace(/^(San|Santa) /, "")}</span></a>`).join("");
+document.getElementById("chatLogo").src = A + "favicon.png";
+enlace("waClub", waLink("Hola, quiero unirme al Club de Pequeños Lectores de Editorial Juanita"), ICONO_WA + " Unirme gratis");
 
 activarApariciones();
 activarInclinacion();

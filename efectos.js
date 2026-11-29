@@ -41,7 +41,7 @@ const mouseFino = matchMedia("(pointer: fine)").matches;
     <div class="contenedor">
       <div class="pie-grid">
         <div>
-          <h4>Editorial Juanita</h4>
+          <a class="logo-pie" href="${ir("#inicio")}"><img src="${A}juanita-logo.png" alt="Editorial Juanita"></a>
           <p>Libros infantiles para leer, colorear y cantar la vida de los santos. Hechos con amor en Colombia.</p>
         </div>
         <div>
@@ -265,14 +265,25 @@ function activarInclinacion() {
   });
 }
 
-/* ---------- La tarjeta del inicio sube y se desvanece al bajar ---------- */
+/* ---------- Parallax del inicio ----------
+   Cada capa con data-velocidad sube a su propio ritmo al bajar (el título más rápido que la barra),
+   y con el mouse se mueven un poquito, como si flotaran sobre la animación del fondo.
+   Se usa "translate" para no chocar con las animaciones de entrada. */
 (function () {
-  const hero = document.querySelector(".hero > .contenedor");
-  if (sinMovimiento || !hero) return;
-  addEventListener("scroll", () => {
-    const y = scrollY, lim = innerHeight;
-    if (y > lim) return;
-    hero.style.transform = `translateY(${y * -0.18}px)`;
-    hero.style.opacity = String(1 - Math.min(0.6, y / lim * 0.8));
+  const capas = [...document.querySelectorAll(".hero [data-velocidad]")];
+  if (sinMovimiento || !capas.length) return;
+  let mx = 0, my = 0, objX = 0, objY = 0;
+  if (mouseFino) addEventListener("mousemove", e => {
+    objX = (e.clientX / innerWidth - 0.5); objY = (e.clientY / innerHeight - 0.5);
   }, { passive: true });
+  (function mover() {
+    mx += (objX - mx) * 0.06; my += (objY - my) * 0.06;
+    const y = scrollY, lim = innerHeight;
+    if (y < lim * 1.2) capas.forEach(el => {
+      const v = +el.dataset.velocidad;
+      el.style.translate = `${mx * v * -40}px ${y * -v + my * v * -30}px`;
+      el.style.opacity = String(Math.max(0, 1 - y / lim * v * 2.2));
+    });
+    requestAnimationFrame(mover);
+  })();
 })();
