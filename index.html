@@ -52,9 +52,10 @@
     <h2>Leer, colorear y cantar en 3 pasos</h2>
     <p class="intro">Un rato en familia o en la catequesis que se convierte en una forma sencilla de sembrar la fe.</p>
     <div class="pasos">
-      <div class="paso"><div class="num">1</div><h3>Leen la historia</h3><p>Conocen la vida del santo con textos cortos e ilustraciones.</p></div>
-      <div class="paso"><div class="num">2</div><h3>Colorean</h3><p>16 escenas de su vida para pintar y recordar lo aprendido.</p></div>
-      <div class="paso"><div class="num">3</div><h3>Cantan</h3><p>Escanean el código QR con el celular y escuchan su canción.</p></div>
+      <div class="paso p1"><span class="fondo-icono" aria-hidden="true">📖</span><div class="icono" aria-hidden="true">📖<span class="num">1</span></div><h3>Leen la historia</h3><p>Conocen la vida del santo con textos cortos e ilustraciones.</p><span class="detalle">✨ Fácil de entender</span></div>
+      <div class="paso p2"><span class="fondo-icono" aria-hidden="true">🖍️</span><div class="icono" aria-hidden="true">🖍️<span class="num">2</span></div><h3>Colorean</h3><p>16 escenas de su vida para pintar y recordar lo aprendido.</p><span class="detalle">🎨 16 dibujos</span></div>
+      <div class="paso p3"><span class="fondo-icono" aria-hidden="true">🎵</span><div class="icono" aria-hidden="true">🎵<span class="num">3</span></div><h3>Cantan</h3><p>Escanean el código QR con el celular y escuchan su canción.</p><span class="detalle">📱 Con código QR</span></div>
+      <span class="flecha f1" aria-hidden="true">➜</span><span class="flecha f2" aria-hidden="true">➜</span>
     </div>
   </div>
 </section>
@@ -75,18 +76,24 @@
     <div class="libros" id="lista-libros"></div>
 
     <div class="combo" id="coleccion">
-      <img id="imgCombo" alt="Colección completa con caja de regalo y 12 colores">
+      <div class="cinta">¡OFERTA!</div>
+      <div class="combo-img">
+        <img id="imgCombo" alt="Colección completa con caja de regalo y 12 colores">
+        <div class="sello-precio"><small>Los 6 por</small><strong>$90.000</strong></div>
+      </div>
       <div>
-        <span class="ahorro">La mejor opción para regalar</span>
-        <h3>Colección completa: los 6 libros</h3>
+        <span class="ahorro">🎁 La mejor opción para regalar</span>
+        <h3>Colección completa: <span class="brilla">los 6 libros</span></h3>
         <p>Ideal para Navidad, primera comunión, cumpleaños o para la catequesis.</p>
-        <ul>
-          <li>✓ Los 6 libros de santos</li>
-          <li>✓ <strong>De regalo:</strong> caja de 12 lápices de colores</li>
-          <li>✓ <strong>De regalo:</strong> caja especial para regalar</li>
-        </ul>
-        <div class="precios"><span class="nuevo">$90.000</span><span class="nota">Los colores y la caja van gratis</span></div>
-        <a class="btn btn-wa" id="waCombo" target="_blank" rel="noopener">Pedir la colección por WhatsApp</a>
+        <div class="regalos">
+          <div class="regalo"><span>📚</span><b>6 libros</b><small>de santos</small></div>
+          <span class="mas">+</span>
+          <div class="regalo gratis"><span>🖍️</span><b>12 colores</b><small>GRATIS</small></div>
+          <span class="mas">+</span>
+          <div class="regalo gratis"><span>🎁</span><b>Caja de regalo</b><small>GRATIS</small></div>
+        </div>
+        <div class="precios"><span class="nuevo">$90.000</span><span class="nota">Los colores y la caja van de regalo</span></div>
+        <a class="btn btn-wa btn-grande latido" id="waCombo" target="_blank" rel="noopener"></a>
       </div>
     </div>
   </div>
@@ -132,7 +139,7 @@
 <!-- 5. LIBRO DE LECTURA -->
 <section id="leer">
   <div class="contenedor fior">
-    <img id="imgFior" alt="Portada de Fiorecillas de los Santos, Tomo 1">
+    <a href="fiorecillas.html"><img id="imgFior" alt="Portada de Fiorecillas de los Santos, Tomo 1"></a>
     <div>
       <span class="etiqueta">Libro de lectura</span>
       <h2>Fiorecillas de los Santos · Tomo 1</h2>
@@ -143,7 +150,10 @@
         <li>✓ Una reflexión y una oración para terminar</li>
       </ul>
       <div class="precios"><span class="nuevo">$40.000</span></div>
-      <a class="btn btn-wa" id="waFior" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      <div class="historia-botones">
+        <a class="btn btn-principal" href="fiorecillas.html">📖 Ver el libro y leer una historia</a>
+        <a class="btn btn-wa" id="waFior" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      </div>
     </div>
   </div>
 </section>
@@ -213,7 +223,19 @@ document.getElementById("imgFior").src = A + "fiorecillas-front.jpg";
 
 const enlace = (id, href, html) => { const el = document.getElementById(id); el.href = href; if (html) el.innerHTML = html; };
 enlace("waHero", waLink("Hola, quiero información sobre los libros de santos"), ICONO_WA + " Pedir por WhatsApp");
-enlace("waCombo", waLink("Hola, quiero pedir la Colección Completa de 6 libros de santos ($90.000)"));
+enlace("waCombo", waLink("Hola, quiero pedir la Colección Completa de 6 libros de santos ($90.000)"), ICONO_WA + " ¡Quiero la colección!");
+
+/* Lluvia de chispas cuando aparece la oferta */
+if (!sinMovimiento && "IntersectionObserver" in window) {
+  const oferta = document.getElementById("coleccion");
+  new IntersectionObserver((ent, io) => {
+    if (!ent[0].isIntersecting) return;
+    io.disconnect();
+    const r = oferta.getBoundingClientRect();
+    [["#FFD27A", .25], ["#FF6B57", .5], ["#FFC93C", .75]].forEach(([c, f], i) =>
+      setTimeout(() => Particulas.rafaga(r.left + r.width * f, r.top + r.height * .3, c, 30), 500 + i * 220));
+  }, { threshold: 0.45 }).observe(oferta);
+}
 enlace("waFior", waLink("Hola, quiero pedir el libro Fiorecillas de los Santos Tomo 1 ($40.000)"));
 enlace("waClub", waLink("Hola, quiero unirme al Club de Pequeños Lectores de Editorial Juanita"));
 enlace("igHistoria", IG, ICONO_IG + " Sigue su historia");

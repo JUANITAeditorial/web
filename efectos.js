@@ -22,7 +22,7 @@ const mouseFino = matchMedia("(pointer: fine)").matches;
       <a class="logo" href="${ir("#inicio")}"><img src="${A}juanita-logo.png" alt="Editorial Juanita"></a>
       <ul class="menu">
         <li><a href="${ir("#libros")}">Colorea</a></li>
-        <li><a href="${ir("#leer")}">Lee</a></li>
+        <li><a href="fiorecillas.html">Lee</a></li>
         <li><a href="${ir("#gratis")}">Crea</a></li>
         <li><a href="${ir("#club")}">Club</a></li>
         <li><a href="${ir("#historia")}">Juanita</a></li>
@@ -49,7 +49,7 @@ const mouseFino = matchMedia("(pointer: fine)").matches;
           <ul>
             ${LIBROS.map(l => `<li><a href="libro.html?s=${l.id}">${l.nombre}</a></li>`).join("")}
             <li><a href="${ir("#coleccion")}">Colección completa</a></li>
-            <li><a href="${ir("#leer")}">Fiorecillas de los Santos</a></li>
+            <li><a href="fiorecillas.html">Fiorecillas de los Santos</a></li>
           </ul>
         </div>
         <div>
@@ -62,7 +62,13 @@ const mouseFino = matchMedia("(pointer: fine)").matches;
           </ul>
         </div>
       </div>
-      <div class="legal">© 2026 Editorial Juanita. Todos los derechos reservados.</div>
+      <div class="legal">
+        <span>© 2026 Editorial Juanita. Todos los derechos reservados.</span>
+        <a class="credito" href="https://jgg-ia.github.io/portafolio/" target="_blank" rel="noopener">
+          <img src="https://jgg-ia.github.io/portafolio/logo.png" alt="Logo JG" width="52" height="37" loading="lazy">
+          <span>Desarrollado por <strong>Julián García</strong></span>
+        </a>
+      </div>
     </div>
   </footer>
   <a class="wa-flotante" href="${waLink("Hola, quiero información sobre los libros")}" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">${ICONO_WA}</a>`;
@@ -227,7 +233,7 @@ const Particulas = (function () {
 
 /* ---------- Elementos que aparecen al bajar ---------- */
 function activarApariciones() {
-  const sel = "section:not(.hero) h2, section:not(.hero) .intro, .todos-incluyen, .paso, .libro, .combo, .historia-grid > *, .fior > *, .tarjeta, .faq details, .pie-grid > div, .ig-banda, .revela";
+  const sel = "section:not(.hero) h2, section:not(.hero) .intro, .todos-incluyen, .paso, .parte, .libro, .combo, .historia-grid > *, .fior > *, .tarjeta, .faq details, .pie-grid > div, .ig-banda, .revela";
   const els = [...document.querySelectorAll(sel)].filter(el => !el.classList.contains("aparece"));
   if (sinMovimiento || !("IntersectionObserver" in window)) return;
   els.forEach(el => {
@@ -244,7 +250,7 @@ function activarApariciones() {
 /* ---------- Inclinación 3D de tarjetas con el mouse ---------- */
 function activarInclinacion() {
   if (sinMovimiento || !mouseFino) return;
-  document.querySelectorAll(".libro, .paso, .tarjeta").forEach(card => {
+  document.querySelectorAll(".libro, .paso, .parte, .tarjeta").forEach(card => {
     card.addEventListener("mousemove", e => {
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;

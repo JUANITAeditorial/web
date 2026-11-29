@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiorecillas de los Santos · Tomo 1 | Editorial Juanita</title>
+<meta name="description" content="Fiorecillas de los Santos, Tomo 1: 20 historias breves de santos con ilustración, reflexión y oración. Lee una historia completa de muestra. Editorial Juanita.">
+<link rel="icon" href="https://juanitaeditorial.github.io/web/assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<style>
+:root{--vino:#8A2E1F;--oro:#C9922E}
+/* ---------- Ficha ---------- */
+.ficha{display:grid;grid-template-columns:.85fr 1.15fr;gap:52px;align-items:center}
+.migas{font-size:.9rem;color:var(--suave);margin-bottom:14px}
+.migas a{color:var(--azul-osc);font-weight:600;text-decoration:none}
+.ficha h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:4px;color:var(--vino)}
+.ficha .tomo{font-family:Fredoka;font-size:1.2rem;color:var(--oro);font-weight:600;margin-bottom:16px}
+.ficha blockquote{font-family:Fredoka;font-size:1.2rem;border-left:4px solid var(--oro);padding-left:16px;margin:0 0 16px;color:var(--texto)}
+.ficha p.sinopsis{color:#384250;margin-bottom:20px}
+.chip.oro{background:#FBF1DC;color:#7A5212}
+.ficha-botones{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Portada que gira y muestra la contraportada */
+.giro{perspective:1400px;max-width:360px;margin:0 auto;cursor:pointer;position:relative}
+.giro .aura{position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(circle,rgba(201,146,46,.35),transparent 65%);animation:respira 4s ease-in-out infinite}
+.giro-interior{position:relative;transition:transform .9s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.giro-flota{animation:flota 6s ease-in-out infinite;transform-style:preserve-3d}
+.giro.vuelta .giro-interior{transform:rotateY(180deg)}
+.giro img{width:100%;border-radius:10px;box-shadow:0 26px 60px rgba(60,25,5,.35);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.giro .atras{position:absolute;inset:0;height:100%;object-fit:cover;transform:rotateY(180deg)}
+.giro-pista{display:block;text-align:center;margin-top:16px;font-weight:700;font-size:.9rem;color:var(--vino)}
+@media(max-width:800px){.ficha{grid-template-columns:1fr;gap:34px}.giro{max-width:280px}}
+
+/* ---------- Qué trae cada historia ---------- */
+.partes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.parte{background:linear-gradient(170deg,#fff 30%,#FBF1DC);border:2px solid #F1DDB4;border-radius:24px;padding:28px 22px;text-align:center}
+.parte .icono{font-size:2.6rem;width:84px;height:84px;margin:0 auto 12px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(140deg,#F3D58F,var(--oro));box-shadow:0 10px 22px rgba(201,146,46,.3);animation:salta-icono 3.4s ease-in-out infinite}
+.parte:nth-child(2) .icono{animation-delay:.5s}.parte:nth-child(3) .icono{animation-delay:1s}
+.parte h3{color:var(--vino);font-size:1.3rem;margin-bottom:6px}
+.parte p{color:#4A5361;font-size:.97rem}
+@media(max-width:760px){.partes{grid-template-columns:1fr}}
+
+/* ---------- Visor de la muestra ---------- */
+.visor{display:flex;flex-direction:column;align-items:center;gap:18px}
+.libro-abierto{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:880px;perspective:1800px;filter:drop-shadow(0 24px 40px rgba(60,25,5,.3))}
+.libro-abierto .hoja{background:#FFFDF8;overflow:hidden;transition:transform .38s ease-in,opacity .38s}
+.libro-abierto .hoja:first-child{border-radius:12px 2px 2px 12px;transform-origin:right center;box-shadow:inset -18px 0 30px -18px rgba(0,0,0,.35)}
+.libro-abierto .hoja:last-child{border-radius:2px 12px 12px 2px;transform-origin:left center;box-shadow:inset 18px 0 30px -18px rgba(0,0,0,.35)}
+.libro-abierto .hoja img{width:100%;aspect-ratio:425/620;object-fit:cover;mix-blend-mode:multiply}
+.libro-abierto.pasa-sig .hoja:last-child{transform:rotateY(-95deg);opacity:.4}
+.libro-abierto.pasa-ant .hoja:first-child{transform:rotateY(95deg);opacity:.4}
+.libro-abierto.entra .hoja{transition:none}
+.visor-controles{display:flex;align-items:center;gap:14px}
+.visor-controles button{width:52px;height:52px;border-radius:50%;border:0;background:var(--vino);color:#fff;font-size:1.4rem;cursor:pointer;box-shadow:0 8px 20px rgba(138,46,31,.3);transition:transform .15s,opacity .2s}
+.visor-controles button:hover{transform:scale(1.08)}
+.visor-controles button:disabled{opacity:.3;cursor:default;transform:none}
+.visor-controles span{font-weight:700;color:var(--suave);min-width:120px;text-align:center}
+.visor small{color:var(--suave)}
+@media(max-width:640px){
+  .libro-abierto{grid-template-columns:1fr;max-width:420px}
+  .libro-abierto .hoja:first-child{border-radius:12px;box-shadow:none}
+  .libro-abierto .hoja:last-child{display:none}
+  .libro-abierto.pasa-sig .hoja:first-child{transform:translateX(-40px) rotateY(25deg);opacity:0}
+  .libro-abierto.pasa-ant .hoja:first-child{transform:translateX(40px) rotateY(-25deg);opacity:0}
+}
+
+/* ---------- Pedido ---------- */
+.pedido{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;background:linear-gradient(135deg,#FFF6E6,#FBE3BE);border:3px solid #F1D29A;border-radius:28px;padding:30px}
+.pedido img{width:150px;border-radius:8px;box-shadow:0 14px 30px rgba(60,25,5,.3);transform:rotate(-5deg)}
+.pedido h3{font-size:1.6rem;color:var(--vino);margin-bottom:6px}
+@media(max-width:640px){.pedido{grid-template-columns:1fr;text-align:center}.pedido img{margin:0 auto}.pedido .precios,.pedido .ficha-botones{justify-content:center}}
+
+/* ---------- Otros libros ---------- */
+.otros{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.otro{display:block;text-decoration:none;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);border-radius:18px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.otro:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(247,160,40,.25)}
+.otro img{aspect-ratio:1/1;object-fit:cover;width:100%}
+.otro strong{display:block;padding:10px 12px;font-family:Fredoka;font-weight:600;font-size:.92rem}
+@media(max-width:900px){.otros{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.otros{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body data-pagina="fiorecillas">
+
+<div class="fondo-animado" aria-hidden="true"><canvas id="lienzoScroll"></canvas></div>
+<canvas class="particulas" id="particulas" aria-hidden="true"></canvas>
+
+<div id="cabecera"></div>
+
+<main>
+
+<!-- FICHA -->
+<section id="ficha">
+  <div class="contenedor ficha">
+    <div>
+      <div class="giro" id="giro" role="button" tabindex="0" aria-label="Girar el libro para ver la contraportada">
+        <div class="aura"></div>
+        <div class="giro-flota"><div class="giro-interior">
+          <img id="frente" alt="Portada de Fiorecillas de los Santos, Tomo 1">
+          <img id="atras" class="atras" alt="Contraportada de Fiorecillas de los Santos">
+        </div></div>
+      </div>
+      <span class="giro-pista" id="giroPista">👆 Toca el libro para ver la contraportada</span>
+    </div>
+    <div>
+      <div class="migas"><a href="index.html">← Inicio</a> · Libro de lectura</div>
+      <span class="etiqueta">Libro de lectura para toda la familia</span>
+      <h1>Fiorecillas de los Santos</h1>
+      <div class="tomo">Tomo 1</div>
+      <blockquote>“Este no es un libro para leer de prisa, sino para saborear, meditar y volver a abrir una y otra vez.”</blockquote>
+      <p class="sinopsis">Reúne <strong>20 «florecillas» de fe</strong>: episodios breves y conmovedores de la vida de algunos de los santos más amados de la Iglesia. Milagros, gestos heroicos, pruebas y decisiones valientes, contados para leer antes de dormir o en voz alta en familia.</p>
+      <div class="todos-incluyen">
+        <span class="chip oro">🌸 20 historias de santos</span>
+        <span class="chip oro">🖼️ Cada historia ilustrada</span>
+        <span class="chip oro">🙏 Reflexión y oración</span>
+      </div>
+      <div class="precios"><span class="nuevo">$40.000</span><span class="nota">Libro físico</span></div>
+      <div class="ficha-botones">
+        <a class="btn btn-wa" id="pedir" target="_blank" rel="noopener"></a>
+        <a class="btn btn-principal" href="#muestra">📖 Leer una historia gratis</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO ES CADA HISTORIA -->
+<section id="como-es">
+  <div class="contenedor centro">
+    <span class="etiqueta">Así es cada historia</span>
+    <h2>Una historia, una reflexión y una oración</h2>
+    <p class="intro">Capítulos cortos para leer en un solo rato y conversar en familia.</p>
+    <div class="partes">
+      <div class="parte"><div class="icono">🖼️</div><h3>Una ilustración</h3><p>Cada capítulo abre con una lámina a color del santo y su historia.</p></div>
+      <div class="parte"><div class="icono">📖</div><h3>Un episodio de su vida</h3><p>Un momento real de la vida del santo, contado de forma sencilla.</p></div>
+      <div class="parte"><div class="icono">🙏</div><h3>Reflexión y oración</h3><p>Al final, una idea para pensar y una oración corta para rezar juntos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MUESTRA -->
+<section id="muestra">
+  <div class="contenedor">
+    <div class="centro">
+      <span class="etiqueta">Muestra gratis</span>
+      <h2>Lee una historia completa</h2>
+      <p class="intro">Capítulo 8: <strong>San Pío de Pietrelcina y el alma que vio en confesión</strong>. Pasa las páginas con las flechas.</p>
+    </div>
+    <div class="visor">
+      <div class="libro-abierto" id="libroAbierto">
+        <div class="hoja"><img id="hojaIzq" alt=""></div>
+        <div class="hoja"><img id="hojaDer" alt=""></div>
+      </div>
+      <div class="visor-controles">
+        <button id="ant" aria-label="Página anterior">←</button>
+        <span id="contador"></span>
+        <button id="sig" aria-label="Página siguiente">→</button>
+      </div>
+      <small>En el celular también puedes deslizar la página con el dedo.</small>
+    </div>
+  </div>
+</section>
+
+<!-- PEDIDO -->
+<section id="pedido">
+  <div class="contenedor">
+    <div class="pedido revela">
+      <img id="frenteMini" alt="">
+      <div>
+        <h3>¿Te gustó la historia? Hay 19 más esperándote</h3>
+        <p style="color:#5A4632;margin-bottom:14px">Un regalo hermoso para primera comunión, confirmación o para leer en familia cada noche.</p>
+        <div class="precios"><span class="nuevo">$40.000</span></div>
+        <div class="ficha-botones"><a class="btn btn-wa btn-grande latido" id="pedir2" target="_blank" rel="noopener"></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OTROS LIBROS -->
+<section id="otros">
+  <div class="contenedor">
+    <span class="etiqueta">Para los más pequeños</span>
+    <h2>Libros para colorear y cantar</h2>
+    <p class="intro">Cada uno trae su canción y un dibujo para colorear en línea.</p>
+    <div class="otros" id="listaOtros"></div>
+  </div>
+</section>
+
+</main>
+
+<div id="pie"></div>
+
+<script src="datos.js"></script>
+<script src="efectos.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const MENSAJE = "Hola, quiero pedir el libro Fiorecillas de los Santos Tomo 1 ($40.000)";
+
+$("frente").src = $("frenteMini").src = A + "fiorecillas-front.jpg";
+$("atras").src = A + "fiorecillas-back.jpg";
+$("pedir").href = $("pedir2").href = waLink(MENSAJE);
+$("pedir").innerHTML = ICONO_WA + " Pedir por WhatsApp";
+$("pedir2").innerHTML = ICONO_WA + " ¡Lo quiero!";
+$("listaOtros").innerHTML = LIBROS.map(l =>
+  `<a class="otro" href="libro.html?s=${l.id}"><img src="${A}${l.img}" alt="" loading="lazy"><strong>${l.nombre}</strong></a>`).join("");
+
+/* Portada ↔ contraportada */
+const giro = $("giro");
+const girar = () => {
+  const v = giro.classList.toggle("vuelta");
+  $("giroPista").textContent = v ? "👆 Toca otra vez para ver la portada" : "👆 Toca el libro para ver la contraportada";
+};
+giro.addEventListener("click", girar);
+giro.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); girar(); } });
+
+/* Visor de la muestra */
+const PAGINAS = [1, 2, 3, 4].map(n => A + `fiorecillas-pag-${n}.jpg`);
+PAGINAS.forEach(src => { const i = new Image(); i.src = src; });
+const doble = matchMedia("(min-width: 641px)");
+let pagina = 0;   // índice de la página izquierda (o la única, en celular)
+
+function pintar() {
+  const paso = doble.matches ? 2 : 1;
+  pagina = Math.floor(pagina / paso) * paso;
+  $("hojaIzq").src = PAGINAS[pagina];
+  $("hojaIzq").alt = `Página ${pagina + 1} de la muestra`;
+  if (paso === 2) { $("hojaDer").src = PAGINAS[pagina + 1]; $("hojaDer").alt = `Página ${pagina + 2} de la muestra`; }
+  $("contador").textContent = paso === 2 ? `Páginas ${pagina + 1}–${pagina + 2} de 4` : `Página ${pagina + 1} de 4`;
+  $("ant").disabled = pagina === 0;
+  $("sig").disabled = pagina + paso >= PAGINAS.length;
+}
+function pasar(dir) {
+  const paso = doble.matches ? 2 : 1, nueva = pagina + dir * paso;
+  if (nueva < 0 || nueva >= PAGINAS.length) return;
+  const libro = $("libroAbierto");
+  if (sinMovimiento) { pagina = nueva; return pintar(); }
+  libro.classList.add(dir > 0 ? "pasa-sig" : "pasa-ant");
+  setTimeout(() => {
+    pagina = nueva; pintar();
+    libro.classList.add("entra");
+    libro.classList.remove("pasa-sig", "pasa-ant");
+    requestAnimationFrame(() => requestAnimationFrame(() => libro.classList.remove("entra")));
+  }, 380);
+}
+$("ant").addEventListener("click", () => pasar(-1));
+$("sig").addEventListener("click", () => pasar(1));
+doble.addEventListener("change", pintar);
+let toqueX = null;
+$("libroAbierto").addEventListener("touchstart", e => toqueX = e.touches[0].clientX, { passive: true });
+$("libroAbierto").addEventListener("touchend", e => {
+  if (toqueX === null) return;
+  const dx = e.changedTouches[0].clientX - toqueX; toqueX = null;
+  if (Math.abs(dx) > 40) pasar(dx < 0 ? 1 : -1);
+});
+pintar();
+
+activarApariciones();
+activarInclinacion();
+</script>
+</body>
+</html>

@@ -37,7 +37,7 @@
 .marco-lamina{position:relative;width:100%;aspect-ratio:1/1;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 18px 50px rgba(70,40,10,.18),0 0 0 6px rgba(255,255,255,.8),0 0 0 9px var(--color-santo-suave);touch-action:none}
 .marco-lamina canvas{position:absolute;inset:0;width:100%;height:100%}
 #cLineas{mix-blend-mode:multiply;cursor:crosshair}
-.marco-lamina.balde #cLineas{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%AA%A3%3C/text%3E%3C/svg%3E") 6 26,pointer}
+.marco-lamina.balde #cLineas{cursor:var(--cursor-balde, pointer)}
 .cargando{position:absolute;inset:0;display:grid;place-items:center;background:#fff;font-weight:700;color:var(--suave);transition:opacity .4s}
 .cargando.listo{opacity:0;pointer-events:none}
 .miniaturas{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
@@ -145,8 +145,8 @@
 
       <div class="cancion caja">
         <h3><span class="notas">🎵</span> <span id="tituloCancion"></span></h3>
-        <div class="video"><iframe id="video" title="Canción del santo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-        <small>La canción sigue sonando mientras pintas.</small>
+        <div class="video"><iframe id="video" title="Canción del santo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <small>La canción suena sola mientras pintas. Si no la escuchas, toca el dibujo o el botón ▶.</small>
       </div>
 
       <div class="herramientas caja">
@@ -216,7 +216,16 @@ $("pedir").href = waLink(`Hola, quiero pedir el libro de ${libro.nombre} (${PREC
 $("pedir").innerHTML = ICONO_WA + " Pedir este libro";
 $("tituloColorear").textContent = `Colorea a ${libro.nombre} mientras escuchas su canción`;
 $("tituloCancion").textContent = `Canción de ${libro.nombre}`;
-$("video").src = `https://www.youtube-nocookie.com/embed/${libro.youtube}?rel=0&playsinline=1`;
+/* La canción arranca sola. Si el navegador no deja reproducir con sonido sin un toque,
+   empieza en cuanto la persona toque cualquier parte de la página (por ejemplo, el dibujo). */
+$("video").src = `https://www.youtube-nocookie.com/embed/${libro.youtube}?rel=0&playsinline=1&autoplay=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+const ordenVideo = func => { try { $("video").contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [] }), "*"); } catch (e) {} };
+$("video").addEventListener("load", () => {
+  ordenVideo("playVideo");
+  const alPrimerToque = () => { ordenVideo("unMute"); ordenVideo("playVideo"); };
+  addEventListener("pointerdown", alPrimerToque, { once: true, capture: true });
+  addEventListener("keydown", alPrimerToque, { once: true, capture: true });
+});
 
 const ant = LIBROS[(pos + LIBROS.length - 1) % LIBROS.length], sig = LIBROS[(pos + 1) % LIBROS.length];
 $("vecinos").innerHTML = `<a href="libro.html?s=${ant.id}">← ${ant.nombre}</a><a href="libro.html?s=${sig.id}">${sig.nombre} →</a>`;
@@ -413,8 +422,25 @@ document.querySelectorAll(".herr").forEach(b => b.addEventListener("click", () =
 }));
 $("grosor").addEventListener("input", e => grosor = +e.target.value);
 
+/* Cursor del balde: inclinado, vertiendo pintura del color elegido.
+   La punta de la gota cae exactamente en el punto que se pinta (esquina inferior izquierda). */
+function cursorBalde(c) {
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'>
+    <g transform='rotate(-130 21 16)'>
+      <path d='M12.5 11 Q21 31 29.5 11' fill='none' stroke='#1F2A37' stroke-width='2'/>
+      <path d='M12 9 L14 24 Q21 27 28 24 L30 9 Z' fill='#C9D3DE' stroke='#1F2A37' stroke-width='1.8' stroke-linejoin='round'/>
+      <path d='M13.5 15 Q21 17.5 28.5 15' fill='none' stroke='#fff' stroke-width='1.6' opacity='.85'/>
+      <ellipse cx='21' cy='9' rx='9' ry='2.8' fill='${c}' stroke='#1F2A37' stroke-width='1.8'/>
+    </g>
+    <path d='M11.5 18.5 Q8.5 24 5.6 28.6 L7.6 30.4 Q12 26.5 17.5 23.5 Z' fill='${c}' stroke='#1F2A37' stroke-width='1.1' stroke-linejoin='round'/>
+    <path d='M1.5 34.5 L3.4 28.9 A3 3 0 1 1 7.1 32.6 Z' fill='${c}' stroke='#1F2A37' stroke-width='1.2' stroke-linejoin='round'/>
+  </svg>`;
+  marco.style.setProperty("--cursor-balde", `url("data:image/svg+xml,${encodeURIComponent(svg)}") 2 34, pointer`);
+}
+
 function elegirColor(c) {
   color = c;
+  cursorBalde(c);
   document.querySelectorAll(".paleta button").forEach(b => b.classList.toggle("activa", b.dataset.c.toLowerCase() === c.toLowerCase()));
   if (herramienta === "borrador") document.querySelector('[data-herr="pincel"]').click();
 }
