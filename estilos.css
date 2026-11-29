@@ -48,7 +48,7 @@ section:not(.hero)>.contenedor::before{content:"";position:absolute;top:0;left:-
 @keyframes destello{0%,60%{left:-75%}100%{left:130%}}
 
 /* ---------- Barra superior y menú (estilo de píldoras) ---------- */
-.aviso{background:linear-gradient(90deg,#1EA7E6 0%,#FFA000 50%,#FF6B57 100%);color:#fff;text-align:center;font-size:.88rem;font-weight:600;padding:8px 16px;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+.aviso{background:linear-gradient(90deg,#1EA7E6 0%,#FFA000 50%,#FF6B57 100%);color:#fff;font-size:.9rem;font-weight:600;padding:8px 0;overflow:hidden;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.2)}
 .aviso a{color:#fff;font-weight:800}
 header{position:sticky;top:0;z-index:20;background:rgba(255,249,242,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(30,167,230,.2)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
@@ -86,6 +86,29 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,249,242,.92);backdro
 .brilla{background:linear-gradient(90deg,#F7811E,#FFB547,#F7811E);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo-texto 4s linear infinite}
 @keyframes brillo-texto{to{background-position:200% center}}
 .hero p.sub{font-size:1.12rem;color:#4A4036;font-weight:500;max-width:480px}
+/* Título mágico: letras de colores tipo crayón, con contorno blanco de "sticker" */
+.chapa{background:#fff;color:#7A5AF8;padding:6px 16px;border-radius:999px;box-shadow:0 6px 16px rgba(122,90,248,.2);margin-bottom:14px}
+.titulo-magico{--contorno:3px 0 #fff,-3px 0 #fff,0 3px #fff,0 -3px #fff,2.2px 2.2px #fff,-2.2px -2.2px #fff,2.2px -2.2px #fff,-2.2px 2.2px #fff,0 8px 18px rgba(90,45,0,.28);font-weight:700;line-height:1.14;color:#22305E;text-shadow:var(--contorno)!important}
+.titulo-magico .l{display:inline-block;animation:pop-letra .7s cubic-bezier(.3,1.7,.5,1) both,ola 2.8s ease-in-out infinite;animation-delay:calc(var(--i) * .06s + .35s),calc(var(--i) * .11s + 1.2s)}
+@keyframes pop-letra{from{opacity:0;transform:translateY(34px) scale(.3) rotate(-25deg)}to{opacity:1;transform:none}}
+@keyframes ola{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -8px;rotate:-5deg}}
+.arcoiris .l:nth-child(8n+1){color:#E5484D}.arcoiris .l:nth-child(8n+2){color:#F7811E}.arcoiris .l:nth-child(8n+3){color:#F2A900}.arcoiris .l:nth-child(8n+4){color:#2EA05A}
+.arcoiris .l:nth-child(8n+5){color:#1E8FCB}.arcoiris .l:nth-child(8n+6){color:#5B5BD6}.arcoiris .l:nth-child(8n+7){color:#9B5DE5}.arcoiris .l:nth-child(8n+8){color:#E0607E}
+.t-y{display:inline-block;color:#F7811E;rotate:-8deg}
+.cantar{position:relative;display:inline-block}
+.cantar .l{color:#9B5DE5;animation-name:pop-letra,canta}
+.cantar .l:nth-child(even){color:#D6409F}
+@keyframes canta{0%,100%{scale:1}50%{scale:1.14 1.06}}
+.nota{position:absolute;top:-.15em;right:-.35em;font-size:.48em;color:#9B5DE5;opacity:0;animation:nota-sube 3.3s ease-in infinite}
+.nota.n2{right:.5em;color:#E0607E;animation-delay:1.1s}.nota.n3{right:-.9em;color:#1E8FCB;animation-delay:2.2s}
+@keyframes nota-sube{0%{opacity:0;transform:translate(0,14px) rotate(-12deg)}20%{opacity:1}100%{opacity:0;transform:translate(20px,-46px) rotate(22deg)}}
+.santos{position:relative;display:inline-block;color:#E59400;animation:resplandor 2.4s ease-in-out infinite}
+.santos::before{content:"";position:absolute;left:18%;width:64%;top:-.1em;height:.2em;border:.07em solid #FFC93C;border-radius:50%;box-shadow:0 0 14px #FFD27A,inset 0 0 8px #FFE9A8;animation:aureola 3s ease-in-out infinite}
+@keyframes aureola{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes resplandor{0%,100%{filter:drop-shadow(0 0 0 rgba(255,200,60,0))}50%{filter:drop-shadow(0 0 12px rgba(255,200,60,.85))}}
+.chispa-t{position:absolute;top:-.25em;right:-.7em;font-size:.45em;text-shadow:none;animation:titila 1.6s ease-in-out infinite}
+@keyframes titila{0%,100%{opacity:.4;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+.hero p.sub{text-shadow:0 0 8px #FFF8EE,0 0 2px #FFF8EE}
 /* Barra de abajo */
 .hero-barra{display:flex;align-items:center;justify-content:space-between;gap:20px 28px;flex-wrap:wrap;background:linear-gradient(160deg,rgba(255,252,246,.8),rgba(255,242,224,.66));backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(255,255,255,.75);border-radius:28px;padding:16px 18px 16px 22px;box-shadow:0 20px 60px rgba(70,40,10,.25),inset 0 1px 0 rgba(255,255,255,.85);animation:entra 1s .45s cubic-bezier(.2,.7,.2,1) both;will-change:transform}
 .hero-incluye{list-style:none;display:flex;gap:14px 24px;flex-wrap:wrap}
@@ -317,3 +340,11 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   .aparece{opacity:1;transform:none}
 }
 .pie-grid>div:first-child{display:flex;flex-direction:column}.logo-pie{display:block;width:max-content;margin:22px auto 0}.logo-pie img{height:64px;filter:brightness(0) invert(1);opacity:.95;transition:transform .3s}.logo-pie:hover img{transform:rotate(-4deg) scale(1.05)}
+/* Barra de avisos que se desplaza */
+.aviso-pista{display:flex;width:max-content;animation:desplaza 38s linear infinite}
+.aviso:hover .aviso-pista{animation-play-state:paused}
+.aviso-grupo{display:flex;flex:none}
+.aviso-grupo span{padding:0 28px;position:relative}
+.aviso-grupo span::after{content:"✦";position:absolute;right:-6px;opacity:.85}
+@keyframes desplaza{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.aviso{white-space:normal;text-align:center}.aviso-grupo[aria-hidden]{display:none}.aviso-grupo{flex-wrap:wrap;justify-content:center}}
