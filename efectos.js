@@ -41,8 +41,9 @@ const mouseFino = matchMedia("(pointer: fine)").matches;
     <div class="contenedor">
       <div class="pie-grid">
         <div>
-          <a class="logo-pie" href="${ir("#inicio")}"><img src="${A}juanita-logo.png" alt="Editorial Juanita"></a>
+          <h4>Editorial Juanita</h4>
           <p>Libros infantiles para leer, colorear y cantar la vida de los santos. Hechos con amor en Colombia.</p>
+          <a class="logo-pie" href="${ir("#inicio")}"><img src="${A}juanita-logo.png" alt="Editorial Juanita"></a>
         </div>
         <div>
           <h4>Libros</h4>

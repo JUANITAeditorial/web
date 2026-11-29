@@ -152,7 +152,7 @@
       <div class="herramientas caja">
         <h4>Herramienta</h4>
         <div class="fila">
-          <button class="herr activa" data-herr="balde"><span>🪣</span>Rellenar</button>
+          <button class="herr activa" data-herr="balde"><span>🪄</span>Rellenar</button>
           <button class="herr" data-herr="pincel"><span>🖌️</span>Pincel</button>
           <button class="herr" data-herr="borrador"><span>🧽</span>Borrador</button>
         </div>
@@ -422,20 +422,25 @@ document.querySelectorAll(".herr").forEach(b => b.addEventListener("click", () =
 }));
 $("grosor").addEventListener("input", e => grosor = +e.target.value);
 
-/* Cursor del balde: inclinado, vertiendo pintura del color elegido.
-   La punta de la gota cae exactamente en el punto que se pinta (esquina inferior izquierda). */
+/* Cursor para rellenar: una varita mágica. La estrella lleva el color elegido
+   y su centro es exactamente el punto que se pinta. */
 function cursorBalde(c) {
+  const cx = 8, cy = 28, puntos = [];
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 ? 3 : 7.2, a = -Math.PI / 2 + i * Math.PI / 5;
+    puntos.push((cx + r * Math.cos(a)).toFixed(2) + "," + (cy + r * Math.sin(a)).toFixed(2));
+  }
+  const estrella = puntos.join(" ");
   const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'>
-    <g transform='rotate(-130 21 16)'>
-      <path d='M12.5 11 Q21 31 29.5 11' fill='none' stroke='#1F2A37' stroke-width='2'/>
-      <path d='M12 9 L14 24 Q21 27 28 24 L30 9 Z' fill='#C9D3DE' stroke='#1F2A37' stroke-width='1.8' stroke-linejoin='round'/>
-      <path d='M13.5 15 Q21 17.5 28.5 15' fill='none' stroke='#fff' stroke-width='1.6' opacity='.85'/>
-      <ellipse cx='21' cy='9' rx='9' ry='2.8' fill='${c}' stroke='#1F2A37' stroke-width='1.8'/>
-    </g>
-    <path d='M11.5 18.5 Q8.5 24 5.6 28.6 L7.6 30.4 Q12 26.5 17.5 23.5 Z' fill='${c}' stroke='#1F2A37' stroke-width='1.1' stroke-linejoin='round'/>
-    <path d='M1.5 34.5 L3.4 28.9 A3 3 0 1 1 7.1 32.6 Z' fill='${c}' stroke='#1F2A37' stroke-width='1.2' stroke-linejoin='round'/>
+    <line x1='13' y1='23' x2='33' y2='3' stroke='#1F2A37' stroke-width='5' stroke-linecap='round'/>
+    <line x1='13' y1='23' x2='33' y2='3' stroke='#7A5AF8' stroke-width='2.6' stroke-linecap='round'/>
+    <line x1='29.5' y1='6.5' x2='33' y2='3' stroke='#fff' stroke-width='2.6' stroke-linecap='round'/>
+    <polygon points='${estrella}' fill='#fff' stroke='#fff' stroke-width='3.5' stroke-linejoin='round'/>
+    <polygon points='${estrella}' fill='${c}' stroke='#1F2A37' stroke-width='1.3' stroke-linejoin='round'/>
+    <path d='M19 30 l1 2 l2 1 l-2 1 l-1 2 l-1 -2 l-2 -1 l2 -1 z' fill='#FFD27A' stroke='#1F2A37' stroke-width='.6'/>
+    <path d='M3 14 l.8 1.6 l1.6 .8 l-1.6 .8 l-.8 1.6 l-.8 -1.6 l-1.6 -.8 l1.6 -.8 z' fill='#FFD27A' stroke='#1F2A37' stroke-width='.6'/>
   </svg>`;
-  marco.style.setProperty("--cursor-balde", `url("data:image/svg+xml,${encodeURIComponent(svg)}") 2 34, pointer`);
+  marco.style.setProperty("--cursor-balde", `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${cx} ${cy}, pointer`);
 }
 
 function elegirColor(c) {
