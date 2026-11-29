@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libro para colorear y cantar | Editorial Juanita</title>
+<meta name="description" content="Conoce el libro, escucha su canción y colorea un dibujo en línea. Editorial Juanita: la vida de los santos para leer, colorear y cantar.">
+<link rel="icon" href="https://juanitaeditorial.github.io/web/assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<style>
+/* ---------- Ficha del libro ---------- */
+.ficha{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.ficha-portada{position:relative}
+.ficha-portada img{width:100%;border-radius:24px;box-shadow:0 24px 60px rgba(70,40,10,.25);animation:flota 6s ease-in-out infinite}
+.ficha-portada .aura{position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,var(--color-santo-suave),transparent 65%);z-index:-1;animation:respira 4s ease-in-out infinite}
+.migas{font-size:.9rem;color:var(--suave);margin-bottom:14px}
+.migas a{color:var(--azul-osc);font-weight:600;text-decoration:none}
+.ficha h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:8px}
+.ficha .tema{display:inline-block;background:var(--color-santo-suave);color:var(--color-santo);font-weight:700;border-radius:999px;padding:6px 14px;font-size:.9rem;margin-bottom:16px}
+.ficha blockquote{font-family:Fredoka;font-size:1.25rem;color:var(--texto);border-left:4px solid var(--color-santo);padding-left:16px;margin:0 0 16px}
+.ficha p.sinopsis{color:#384250;margin-bottom:20px}
+.ficha .precios{margin-bottom:18px}
+.ficha-botones{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.vecinos{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.vecinos a{font-weight:700;text-decoration:none;color:var(--azul-osc);background:rgba(255,255,255,.7);border-radius:999px;padding:8px 16px;font-size:.9rem}
+.vecinos a:hover{background:#fff}
+@media(max-width:800px){.ficha{grid-template-columns:1fr;gap:30px}.ficha-portada{max-width:380px;margin:0 auto}}
+
+/* ---------- Estudio para colorear ---------- */
+.estudio{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"lienzo cancion" "lienzo herramientas";grid-template-rows:auto 1fr;gap:22px;align-items:start}
+.zona-lienzo{grid-area:lienzo}
+.cancion{grid-area:cancion}
+.herramientas{grid-area:herramientas}
+@media(max-width:900px){.estudio{grid-template-columns:1fr;grid-template-areas:"cancion" "lienzo" "herramientas"}}
+
+.marco-lamina{position:relative;width:100%;aspect-ratio:1/1;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 18px 50px rgba(70,40,10,.18),0 0 0 6px rgba(255,255,255,.8),0 0 0 9px var(--color-santo-suave);touch-action:none}
+.marco-lamina canvas{position:absolute;inset:0;width:100%;height:100%}
+#cLineas{mix-blend-mode:multiply;cursor:crosshair}
+.marco-lamina.balde #cLineas{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%AA%A3%3C/text%3E%3C/svg%3E") 6 26,pointer}
+.cargando{position:absolute;inset:0;display:grid;place-items:center;background:#fff;font-weight:700;color:var(--suave);transition:opacity .4s}
+.cargando.listo{opacity:0;pointer-events:none}
+.miniaturas{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.miniaturas:empty{display:none}
+.miniaturas::before{content:"Elige el dibujo:";width:100%;font-weight:700;font-size:.9rem;color:var(--suave)}
+.miniaturas button{width:130px;border-radius:14px;border:3px solid rgba(255,255,255,.9);background:#fff;cursor:pointer;overflow:hidden;padding:0;font-family:inherit;font-weight:700;font-size:.8rem;color:var(--texto);transition:transform .2s}
+.miniaturas button:hover{transform:translateY(-3px)}
+.miniaturas button.activa{border-color:var(--color-santo);box-shadow:0 6px 16px var(--color-santo-suave)}
+.miniaturas img{width:100%;height:84px;object-fit:cover}
+.miniaturas span{display:block;padding:5px 6px}
+
+.caja{background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:18px}
+.cancion h3,.herramientas h4{font-family:Fredoka;font-weight:600}
+.cancion h3{font-size:1.15rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.cancion h3 .notas{display:inline-block;animation:baila 1.2s ease-in-out infinite}
+@keyframes baila{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg) translateY(-3px)}}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cancion small{display:block;margin-top:8px;color:var(--suave);font-size:.85rem}
+
+.herramientas h4{font-size:.95rem;margin:14px 0 8px;color:var(--suave);text-transform:uppercase;letter-spacing:.06em}
+.herramientas h4:first-child{margin-top:0}
+.fila{display:flex;gap:8px;flex-wrap:wrap}
+.herr{flex:1;min-width:84px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:14px;border:2px solid transparent;background:#fff;cursor:pointer;font-family:inherit;font-weight:700;font-size:.82rem;color:var(--texto);transition:transform .15s,border-color .15s}
+.herr span{font-size:1.5rem;line-height:1}
+.herr:hover{transform:translateY(-2px)}
+.herr.activa{border-color:var(--color-santo);box-shadow:0 6px 16px var(--color-santo-suave)}
+.paleta{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.paleta button{aspect-ratio:1;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.18);cursor:pointer;transition:transform .15s}
+.paleta button:hover{transform:scale(1.12)}
+.paleta button.activa{transform:scale(1.18);box-shadow:0 0 0 3px var(--texto),0 4px 10px rgba(0,0,0,.2)}
+.color-libre{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:.88rem;font-weight:600;color:var(--suave)}
+.color-libre input{width:44px;height:34px;border:0;background:none;cursor:pointer}
+.grosor{display:flex;align-items:center;gap:10px}
+.grosor input{flex:1;accent-color:var(--color-santo)}
+.grosor .punto{border-radius:50%;background:var(--texto);flex:none}
+.acciones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.acciones .btn{padding:11px 12px;font-size:.9rem}
+.acciones .guardar{grid-column:1/-1}
+.mensaje{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--texto);color:#fff;padding:12px 22px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .3s,transform .3s;z-index:40;pointer-events:none;text-align:center}
+.mensaje.ver{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Otros libros ---------- */
+.otros{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.otro{display:block;text-decoration:none;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);border-radius:18px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.otro:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(247,160,40,.25)}
+.otro img{aspect-ratio:1/1;object-fit:cover;width:100%}
+.otro strong{display:block;padding:10px 12px;font-family:Fredoka;font-weight:600;font-size:.98rem}
+@media(max-width:900px){.otros{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.otros{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body data-pagina="libro">
+
+<div class="fondo-animado" aria-hidden="true"><canvas id="lienzoScroll"></canvas></div>
+<canvas class="particulas" id="particulas" aria-hidden="true"></canvas>
+
+<div id="cabecera"></div>
+
+<main>
+
+<!-- FICHA DEL LIBRO -->
+<section id="ficha">
+  <div class="contenedor ficha">
+    <div class="ficha-portada"><div class="aura"></div><img id="portada" alt=""></div>
+    <div>
+      <div class="migas"><a href="index.html#libros">← Todos los libros</a> · Colección "La vida de los santos"</div>
+      <span class="tema" id="tema"></span>
+      <h1 id="nombre"></h1>
+      <blockquote id="frase"></blockquote>
+      <p class="sinopsis" id="sinopsis"></p>
+      <div class="todos-incluyen">
+        <span class="chip">📖 36 páginas</span>
+        <span class="chip">🖍️ 16 escenas para colorear</span>
+        <span class="chip">🎵 Canción con código QR</span>
+      </div>
+      <div class="precios"><span class="nuevo" id="precio"></span><span class="nota">Libro físico ilustrado</span></div>
+      <div class="ficha-botones">
+        <a class="btn btn-wa" id="pedir" target="_blank" rel="noopener"></a>
+        <a class="btn btn-principal" href="#colorear">🎨 Colorear ahora</a>
+      </div>
+      <div class="vecinos" id="vecinos"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTUDIO PARA COLOREAR -->
+<section id="colorear">
+  <div class="contenedor">
+    <div class="centro">
+      <span class="etiqueta">Gratis · Colorea en línea</span>
+      <h2 id="tituloColorear"></h2>
+      <p class="intro"><strong>1.</strong> Pon la canción ▶ &nbsp; <strong>2.</strong> Elige un color &nbsp; <strong>3.</strong> Toca una parte del dibujo para pintarla</p>
+    </div>
+
+    <div class="estudio">
+      <div class="zona-lienzo">
+        <div class="marco-lamina balde" id="marco">
+          <canvas id="cColor"></canvas>
+          <canvas id="cLineas"></canvas>
+          <div class="cargando" id="cargando">Preparando el dibujo… ✨</div>
+        </div>
+        <div class="miniaturas" id="miniaturas"></div>
+      </div>
+
+      <div class="cancion caja">
+        <h3><span class="notas">🎵</span> <span id="tituloCancion"></span></h3>
+        <div class="video"><iframe id="video" title="Canción del santo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        <small>La canción sigue sonando mientras pintas.</small>
+      </div>
+
+      <div class="herramientas caja">
+        <h4>Herramienta</h4>
+        <div class="fila">
+          <button class="herr activa" data-herr="balde"><span>🪣</span>Rellenar</button>
+          <button class="herr" data-herr="pincel"><span>🖌️</span>Pincel</button>
+          <button class="herr" data-herr="borrador"><span>🧽</span>Borrador</button>
+        </div>
+        <div id="cajaGrosor" hidden>
+          <h4>Tamaño del pincel</h4>
+          <div class="grosor"><span class="punto" style="width:8px;height:8px"></span><input type="range" id="grosor" min="6" max="70" value="24"><span class="punto" style="width:22px;height:22px"></span></div>
+        </div>
+        <h4>Colores</h4>
+        <div class="paleta" id="paleta"></div>
+        <label class="color-libre">Otro color: <input type="color" id="colorLibre" value="#F7811E"></label>
+        <div class="acciones">
+          <button class="btn btn-borde" id="deshacer">↩ Deshacer</button>
+          <button class="btn btn-borde" id="limpiar">🗑️ Empezar de nuevo</button>
+          <button class="btn btn-principal guardar" id="guardar">💾 Guardar mi dibujo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OTROS LIBROS -->
+<section id="otros">
+  <div class="contenedor">
+    <span class="etiqueta">Sigue coloreando</span>
+    <h2>Conoce los otros santos</h2>
+    <p class="intro">Cada libro tiene su propia canción y su dibujo para colorear.</p>
+    <div class="otros" id="listaOtros"></div>
+  </div>
+</section>
+
+</main>
+
+<div id="pie"></div>
+
+<div class="mensaje" id="mensaje"></div>
+
+<script src="datos.js"></script>
+<script src="laminas.js"></script>
+<script src="efectos.js"></script>
+<script>
+/* ==========================================================================
+   FICHA DEL LIBRO
+   ========================================================================== */
+const idPedido = new URLSearchParams(location.search).get("s");
+const libro = LIBROS.find(l => l.id === idPedido) || LIBROS[0];
+const pos = LIBROS.indexOf(libro);
+const $ = id => document.getElementById(id);
+
+document.title = `${libro.nombre} | Libro para colorear y cantar · Editorial Juanita`;
+document.documentElement.style.setProperty("--color-santo", libro.color);
+document.documentElement.style.setProperty("--color-santo-suave", libro.color + "33");
+
+$("portada").src = A + libro.img;
+$("portada").alt = `Libro para colorear de ${libro.nombre}`;
+$("tema").textContent = libro.tema;
+$("nombre").textContent = libro.nombre;
+$("frase").textContent = `“${libro.frase}”`;
+$("sinopsis").textContent = libro.sinopsis;
+$("precio").textContent = PRECIO_LIBRO;
+$("pedir").href = waLink(`Hola, quiero pedir el libro de ${libro.nombre} (${PRECIO_LIBRO})`);
+$("pedir").innerHTML = ICONO_WA + " Pedir este libro";
+$("tituloColorear").textContent = `Colorea a ${libro.nombre} mientras escuchas su canción`;
+$("tituloCancion").textContent = `Canción de ${libro.nombre}`;
+$("video").src = `https://www.youtube-nocookie.com/embed/${libro.youtube}?rel=0&playsinline=1`;
+
+const ant = LIBROS[(pos + LIBROS.length - 1) % LIBROS.length], sig = LIBROS[(pos + 1) % LIBROS.length];
+$("vecinos").innerHTML = `<a href="libro.html?s=${ant.id}">← ${ant.nombre}</a><a href="libro.html?s=${sig.id}">${sig.nombre} →</a>`;
+$("listaOtros").innerHTML = LIBROS.filter(l => l !== libro).map(l =>
+  `<a class="otro" href="libro.html?s=${l.id}#colorear"><img src="${A}${l.img}" alt="" loading="lazy"><strong>${l.nombre}</strong></a>`).join("");
+
+activarApariciones();
+
+/* ==========================================================================
+   ESTUDIO PARA COLOREAR
+   - Las líneas del dibujo van en una capa encima (se multiplican), así nunca se tapan.
+   - Al cargar el dibujo se calculan sus "zonas" cerradas: rellenar es instantáneo.
+   ========================================================================== */
+const cColor = $("cColor"), cLineas = $("cLineas"), marco = $("marco");
+const ctxC = cColor.getContext("2d", { willReadFrequently: true });
+const ctxL = cLineas.getContext("2d", { willReadFrequently: true });
+const COLORES = ["#E5484D", "#F7811E", "#FFC93C", "#FFF06A", "#9BD66B", "#2E9E5B", "#7FD8F0",
+                 "#1E8FCB", "#3D4DB7", "#9B5DE5", "#F7A8C8", "#E0607E", "#8B5E3C", "#C68B59",
+                 "#F2C9A0", "#FFE3C8", "#F5F0E6", "#BDBDBD", "#6B7280", "#1F2A37", "#FFFFFF"];
+let W = 1000, H = 1000;
+let esLinea, etiqueta, inicios, indices;
+let herramienta = "balde", color = libro.color, grosor = 24;
+let historial = [], laminaActual = 0, trazando = false, ultimo = null, guardadoPendiente;
+const laminas = Laminas.de(libro.id);
+
+function avisar(texto) {
+  const m = $("mensaje"); m.textContent = texto; m.classList.add("ver");
+  clearTimeout(avisar.t); avisar.t = setTimeout(() => m.classList.remove("ver"), 2200);
+}
+const claveGuardado = () => `juanita-dibujo-${libro.id}-${laminaActual}`;
+
+async function cargarLamina(n) {
+  laminaActual = n;
+  $("cargando").classList.remove("listo");
+  const l = laminas[n];
+  const img = new Image();
+  if (l.tipo === "svg") img.src = URL.createObjectURL(new Blob([l.contenido], { type: "image/svg+xml" }));
+  else img.src = l.src;
+  await img.decode();
+  // Las páginas reales se trabajan a más resolución para no perder las líneas finas
+  W = l.tipo === "svg" ? 1000 : Math.min(1600, img.naturalWidth);
+  H = Math.round(W * (img.naturalHeight || 1000) / (img.naturalWidth || 1000));
+  [cColor, cLineas].forEach(c => { c.width = W; c.height = H; });
+  marco.style.aspectRatio = `${W} / ${H}`;
+
+  ctxL.fillStyle = "#fff"; ctxL.fillRect(0, 0, W, H);
+  ctxL.drawImage(img, 0, 0, W, H);
+  const d = ctxL.getImageData(0, 0, W, H).data;
+  // Qué tan oscuro debe ser un píxel para contar como línea (más alto = atrapa líneas grises finas)
+  const umbral = l.umbral || (l.tipo === "svg" ? 150 : 200);
+  esLinea = new Uint8Array(W * H);
+  for (let p = 0, i = 0; p < W * H; p++, i += 4) esLinea[p] = (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) < umbral ? 1 : 0;
+  // Engrosar las líneas tapa los huecos de dibujos a lápiz (el color no se escapa)
+  if (l.cerrar) {
+    const rad = l.cerrar, base = esLinea;
+    esLinea = new Uint8Array(W * H);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      if (!base[y * W + x]) continue;
+      for (let dy = -rad; dy <= rad; dy++) for (let dx = -rad; dx <= rad; dx++) {
+        const xx = x + dx, yy = y + dy;
+        if (xx >= 0 && yy >= 0 && xx < W && yy < H && dx * dx + dy * dy <= rad * rad) esLinea[yy * W + xx] = 1;
+      }
+    }
+  }
+  calcularZonas();
+
+  ctxC.fillStyle = "#fff"; ctxC.fillRect(0, 0, W, H);
+  try {
+    const guardado = localStorage.getItem(claveGuardado());
+    if (guardado) { const g = new Image(); g.src = guardado; await g.decode(); ctxC.drawImage(g, 0, 0, W, H); }
+  } catch (e) {}
+  historial = [];
+  $("cargando").classList.add("listo");
+  [...$("miniaturas").children].forEach((b, i) => b.classList.toggle("activa", i === n));
+}
+
+/* Cada zona cerrada del dibujo recibe un número; se guarda qué píxeles tiene cada zona */
+function calcularZonas() {
+  const N = W * H;
+  etiqueta = new Int32Array(N).fill(-1);
+  const pila = new Int32Array(N);
+  let zonas = 0;
+  for (let s = 0; s < N; s++) {
+    if (esLinea[s] || etiqueta[s] >= 0) continue;
+    let tope = 0; pila[tope++] = s; etiqueta[s] = zonas;
+    while (tope) {
+      const p = pila[--tope], x = p % W;
+      if (x > 0 && !esLinea[p - 1] && etiqueta[p - 1] < 0) { etiqueta[p - 1] = zonas; pila[tope++] = p - 1; }
+      if (x < W - 1 && !esLinea[p + 1] && etiqueta[p + 1] < 0) { etiqueta[p + 1] = zonas; pila[tope++] = p + 1; }
+      if (p >= W && !esLinea[p - W] && etiqueta[p - W] < 0) { etiqueta[p - W] = zonas; pila[tope++] = p - W; }
+      if (p < N - W && !esLinea[p + W] && etiqueta[p + W] < 0) { etiqueta[p + W] = zonas; pila[tope++] = p + W; }
+    }
+    zonas++;
+  }
+  inicios = new Int32Array(zonas + 1);
+  for (let p = 0; p < N; p++) if (etiqueta[p] >= 0) inicios[etiqueta[p] + 1]++;
+  for (let z = 0; z < zonas; z++) inicios[z + 1] += inicios[z];
+  indices = new Int32Array(inicios[zonas]);
+  const cursor = inicios.slice(0, zonas);
+  for (let p = 0; p < N; p++) if (etiqueta[p] >= 0) indices[cursor[etiqueta[p]]++] = p;
+}
+
+const hexARgb = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+
+function guardarHistorial() {
+  historial.push(ctxC.getImageData(0, 0, W, H));
+  if (historial.length > 8) historial.shift();
+}
+
+function guardarProgreso() {
+  clearTimeout(guardadoPendiente);
+  guardadoPendiente = setTimeout(() => {
+    try { localStorage.setItem(claveGuardado(), cColor.toDataURL("image/png")); } catch (e) {}
+  }, 700);
+}
+
+function rellenar(x, y) {
+  let p = y * W + x;
+  if (esLinea[p]) {   // tocó justo una línea: busca la zona más cercana
+    let mejor = -1;
+    for (let r = 1; r <= 10 && mejor < 0; r++)
+      for (let dy = -r; dy <= r && mejor < 0; dy++)
+        for (let dx = -r; dx <= r; dx++) {
+          const xx = x + dx, yy = y + dy;
+          if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
+          const q = yy * W + xx;
+          if (!esLinea[q]) { mejor = q; break; }
+        }
+    if (mejor < 0) return false;
+    p = mejor;
+  }
+  const z = etiqueta[p];
+  if (z < 0) return false;
+  guardarHistorial();
+  const img = ctxC.getImageData(0, 0, W, H), d = img.data;
+  const [r, g, b] = hexARgb(color);
+  const pinta = q => { const i = q * 4; d[i] = r; d[i + 1] = g; d[i + 2] = b; d[i + 3] = 255; };
+  for (let k = inicios[z]; k < inicios[z + 1]; k++) {
+    const q = indices[k];
+    pinta(q);
+    // Pinta también debajo del borde de la línea para que no quede un halo blanco
+    const qx = q % W;
+    if ((qx > 0 && esLinea[q - 1]) || (qx < W - 1 && esLinea[q + 1]) || esLinea[q - W] || esLinea[q + W]) {
+      for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+        const xx = qx + dx, nq = q + dy * W + dx;
+        if (xx >= 0 && xx < W && nq >= 0 && nq < W * H && esLinea[nq]) pinta(nq);
+      }
+    }
+  }
+  ctxC.putImageData(img, 0, 0);
+  guardarProgreso();
+  return true;
+}
+
+function puntoEnLienzo(e) {
+  const r = cLineas.getBoundingClientRect();
+  return { x: Math.max(0, Math.min(W - 1, Math.floor((e.clientX - r.left) * W / r.width))),
+           y: Math.max(0, Math.min(H - 1, Math.floor((e.clientY - r.top) * H / r.height))) };
+}
+
+cLineas.addEventListener("pointerdown", e => {
+  e.preventDefault();
+  const pt = puntoEnLienzo(e);
+  if (herramienta === "balde") {
+    if (rellenar(pt.x, pt.y)) Particulas.rafaga(e.clientX, e.clientY, color);
+    return;
+  }
+  cLineas.setPointerCapture(e.pointerId);
+  guardarHistorial();
+  trazando = true; ultimo = pt;
+  trazo(pt, pt);
+});
+cLineas.addEventListener("pointermove", e => {
+  if (!trazando) return;
+  const pt = puntoEnLienzo(e);
+  trazo(ultimo, pt); ultimo = pt;
+});
+const terminar = () => { if (trazando) { trazando = false; guardarProgreso(); } };
+cLineas.addEventListener("pointerup", terminar);
+cLineas.addEventListener("pointercancel", terminar);
+
+function trazo(a, b) {
+  ctxC.strokeStyle = herramienta === "borrador" ? "#fff" : color;
+  ctxC.lineWidth = grosor; ctxC.lineCap = "round"; ctxC.lineJoin = "round";
+  ctxC.beginPath(); ctxC.moveTo(a.x, a.y); ctxC.lineTo(b.x + .01, b.y); ctxC.stroke();
+}
+
+/* ---------- Controles ---------- */
+document.querySelectorAll(".herr").forEach(b => b.addEventListener("click", () => {
+  herramienta = b.dataset.herr;
+  document.querySelectorAll(".herr").forEach(x => x.classList.toggle("activa", x === b));
+  marco.classList.toggle("balde", herramienta === "balde");
+  $("cajaGrosor").hidden = herramienta === "balde";
+}));
+$("grosor").addEventListener("input", e => grosor = +e.target.value);
+
+function elegirColor(c) {
+  color = c;
+  document.querySelectorAll(".paleta button").forEach(b => b.classList.toggle("activa", b.dataset.c.toLowerCase() === c.toLowerCase()));
+  if (herramienta === "borrador") document.querySelector('[data-herr="pincel"]').click();
+}
+$("paleta").innerHTML = COLORES.map(c => `<button data-c="${c}" style="background:${c}" aria-label="Color ${c}"></button>`).join("");
+$("paleta").addEventListener("click", e => { const b = e.target.closest("button"); if (b) elegirColor(b.dataset.c); });
+$("colorLibre").addEventListener("input", e => elegirColor(e.target.value));
+if (!COLORES.includes(color)) $("paleta").insertAdjacentHTML("afterbegin", `<button data-c="${color}" style="background:${color}" aria-label="Color del santo"></button>`);
+elegirColor(color);
+
+$("deshacer").addEventListener("click", () => {
+  const prev = historial.pop();
+  if (prev) { ctxC.putImageData(prev, 0, 0); guardarProgreso(); } else avisar("No hay nada que deshacer");
+});
+$("limpiar").addEventListener("click", () => {
+  if (!confirm("¿Borrar todos los colores y empezar de nuevo?")) return;
+  guardarHistorial();
+  ctxC.fillStyle = "#fff"; ctxC.fillRect(0, 0, W, H);
+  guardarProgreso();
+});
+$("guardar").addEventListener("click", () => {
+  const final = document.createElement("canvas"); final.width = W; final.height = H;
+  const f = final.getContext("2d");
+  f.drawImage(cColor, 0, 0);
+  f.globalCompositeOperation = "multiply"; f.drawImage(cLineas, 0, 0);
+  f.globalCompositeOperation = "source-over";
+  f.font = "600 22px Fredoka, sans-serif"; f.fillStyle = "rgba(31,42,55,.7)"; f.textAlign = "right";
+  f.fillText(`${libro.nombre} · Editorial Juanita ✨`, W - 40, H - 34);
+  const a = document.createElement("a");
+  a.download = `dibujo-${libro.id}.png`;
+  a.href = final.toDataURL("image/png");
+  a.click();
+  avisar("¡Tu dibujo quedó guardado! 🎉");
+  const r = $("guardar").getBoundingClientRect();
+  Particulas.rafaga(r.left + r.width / 2, r.top, "#FFD27A", 40);
+});
+
+if (laminas.length > 1) {
+  $("miniaturas").innerHTML = laminas.map((l, i) => {
+    const src = l.tipo === "svg" ? "data:image/svg+xml;charset=utf-8," + encodeURIComponent(l.contenido) : l.src;
+    return `<button data-i="${i}" aria-label="${l.nombre}"><img src="${src}" alt=""><span>${l.nombre}</span></button>`;
+  }).join("");
+  $("miniaturas").addEventListener("click", e => { const b = e.target.closest("button"); if (b) cargarLamina(+b.dataset.i); });
+}
+
+cargarLamina(0).catch(() => { $("cargando").textContent = "No se pudo cargar el dibujo. Recarga la página."; });
+</script>
+</body>
+</html>

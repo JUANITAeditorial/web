@@ -1,0 +1,214 @@
+/* ==========================================================================
+   ESTILOS COMPARTIDOS — Editorial Juanita (inicio y páginas de cada libro)
+   ========================================================================== */
+:root{
+  --naranja:#F7811E; --naranja-osc:#D9660A; --azul:#1E8FCB; --azul-osc:#14628C;
+  --crema:#FFF8EE; --texto:#1F2A37; --suave:#5B6472; --borde:#F0E4D2;
+  --verde:#25A85A; --radio:18px; --marino:#13283D;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:#F8EFE4}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--texto);background:transparent;line-height:1.6;font-size:17px}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.15;font-weight:600}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:.5rem}
+.contenedor{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+.intro{color:var(--suave);max-width:640px;margin-bottom:36px;font-size:1.05rem}
+.centro{text-align:center}.centro .intro{margin-left:auto;margin-right:auto}
+.etiqueta{display:inline-block;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--azul);margin-bottom:10px}
+
+/* ---------- Fondo animado + viñeta + partículas ---------- */
+.fondo-animado{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#F8EFE4}
+.fondo-animado canvas{width:100%;height:100%;display:block}
+.fondo-animado::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 85% 75% at 50% 45%,rgba(255,236,205,0) 35%,rgba(70,40,10,.32) 100%),linear-gradient(180deg,rgba(255,220,170,.10),rgba(255,190,120,.12))}
+.particulas{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none}
+
+/* ---------- Paneles de cristal sobre la animación ---------- */
+section:not(.hero){padding:34px 0}
+section:not(.hero)>.contenedor{position:relative;background:linear-gradient(160deg,rgba(255,252,246,.80),rgba(255,244,228,.70));backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);border:1px solid rgba(255,255,255,.65);border-radius:32px;padding:56px 40px;box-shadow:0 20px 60px rgba(70,40,10,.18),inset 0 1px 0 rgba(255,255,255,.8);overflow:hidden}
+section:not(.hero)>.contenedor::before{content:"";position:absolute;top:0;left:-40%;width:40%;height:2px;background:linear-gradient(90deg,transparent,#FFD27A,transparent);animation:recorre 6s linear infinite;opacity:.9}
+@keyframes recorre{to{left:110%}}
+@media(max-width:700px){section:not(.hero)>.contenedor{margin:0 10px;padding:38px 18px;border-radius:24px}}
+
+/* ---------- Botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;font-family:inherit;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-principal{background:var(--naranja);color:#fff;box-shadow:0 8px 24px rgba(247,129,30,.35)}
+.btn-principal:hover{background:var(--naranja-osc)}
+.btn-wa{background:var(--verde);color:#fff;box-shadow:0 8px 24px rgba(37,168,90,.3)}
+.btn-wa:hover{background:#1C8A49}
+.btn-ig{background:linear-gradient(45deg,#F9A23B,#E1306C 45%,#9B36B7);color:#fff;box-shadow:0 8px 24px rgba(225,48,108,.3)}
+.btn-borde{border-color:var(--texto);color:var(--texto);background:transparent}
+.btn-sm{padding:10px 18px;font-size:.92rem}
+.ico{width:20px;height:20px;fill:currentColor;flex:none}
+.btn-principal,.btn-wa,.btn-ig{position:relative;overflow:hidden}
+.btn-principal::after,.btn-wa::after,.btn-ig::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:destello 3.8s ease-in-out infinite}
+@keyframes destello{0%,60%{left:-75%}100%{left:130%}}
+
+/* ---------- Barra superior y menú (estilo de píldoras) ---------- */
+.aviso{background:linear-gradient(90deg,#1EA7E6 0%,#FFA000 50%,#FF6B57 100%);color:#fff;text-align:center;font-size:.88rem;font-weight:600;padding:8px 16px;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+.aviso a{color:#fff;font-weight:800}
+header{position:sticky;top:0;z-index:20;background:rgba(255,249,242,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(30,167,230,.2)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
+.nav .logo img{height:46px}
+.menu{display:flex;gap:12px;list-style:none}
+.menu a{display:block;text-decoration:none;font-family:Fredoka,sans-serif;font-weight:600;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;color:var(--marino);background:#fff;padding:9px 22px;border-radius:999px;box-shadow:0 2px 10px rgba(19,40,61,.06);transition:transform .2s,box-shadow .2s,color .2s}
+.menu a:hover,.menu a.activo{color:var(--naranja-osc);transform:translateY(-2px);box-shadow:0 8px 20px rgba(247,129,30,.22)}
+.nav-acciones{display:flex;align-items:center;gap:10px}
+.ig-redondo{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(45deg,#F9A23B,#E1306C 45%,#9B36B7);color:#fff;box-shadow:0 6px 16px rgba(225,48,108,.3);transition:transform .2s}
+.ig-redondo:hover{transform:scale(1.08) rotate(-6deg)}
+.ig-redondo svg{width:22px;height:22px;fill:#fff}
+.hamburguesa{display:none;width:44px;height:44px;border-radius:12px;border:0;background:#fff;box-shadow:0 2px 10px rgba(19,40,61,.08);cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.hamburguesa span{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--marino);transition:transform .25s,opacity .25s}
+.menu-abierto .hamburguesa span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.menu-abierto .hamburguesa span:nth-child(2){opacity:0}
+.menu-abierto .hamburguesa span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+@media(max-width:960px){
+  .hamburguesa{display:flex}
+  .menu{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:10px;padding:16px 20px 22px;background:rgba(255,249,242,.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(30,167,230,.2);transform:translateY(-12px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+  .menu a{text-align:center;padding:12px}
+  .menu-abierto .menu{opacity:1;transform:none;pointer-events:auto}
+}
+@media(max-width:420px){.btn-pedir-nav{display:none}}
+
+/* ---------- Inicio ---------- */
+.hero{min-height:calc(100vh - 110px);display:flex;align-items:center;padding:40px 0 60px}
+.hero>.contenedor{width:100%}
+.hero-tarjeta{max-width:560px;background:linear-gradient(160deg,rgba(255,252,246,.82),rgba(255,242,224,.68));backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);border:1px solid rgba(255,255,255,.7);border-radius:32px;padding:36px 34px;box-shadow:0 24px 70px rgba(70,40,10,.25),inset 0 1px 0 rgba(255,255,255,.85);animation:entra 1s cubic-bezier(.2,.7,.2,1) both}
+.hero-tarjeta>*{animation:entra .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-tarjeta>*:nth-child(2){animation-delay:.12s}.hero-tarjeta>*:nth-child(3){animation-delay:.22s}.hero-tarjeta>*:nth-child(4){animation-delay:.32s}.hero-tarjeta>*:nth-child(5){animation-delay:.42s}.hero-tarjeta>*:nth-child(6){animation-delay:.52s}.hero-tarjeta>*:nth-child(n+7){animation-delay:.62s}
+@keyframes entra{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.4rem);margin-bottom:18px}
+.brilla{background:linear-gradient(90deg,#F7811E,#FFB547,#F7811E);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo-texto 4s linear infinite}
+@keyframes brillo-texto{to{background-position:200% center}}
+.hero p.sub{font-size:1.15rem;color:var(--suave);margin-bottom:22px}
+.incluye{list-style:none;margin-bottom:22px;display:grid;gap:8px}
+.incluye li{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.check{flex:none;width:24px;height:24px;border-radius:50%;background:#FFE7CF;color:var(--naranja-osc);display:grid;place-items:center;font-size:.8rem;font-weight:800;margin-top:2px}
+.precio-linea{font-weight:700;margin-bottom:22px}
+.precio-linea strong{font-family:Fredoka;font-size:1.4rem;color:var(--naranja-osc)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+.confianza{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.9rem;color:var(--suave)}
+.desliza{margin-top:18px;font-size:.85rem;color:var(--suave);display:flex;align-items:center;gap:8px}
+.desliza span{display:inline-block;animation:baja 1.6s ease-in-out infinite}
+@keyframes baja{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media(max-width:700px){.hero{min-height:auto;padding:24px 0 40px}.hero-tarjeta{padding:26px 20px;margin-top:38vh}}
+
+/* ---------- Cómo funciona ---------- */
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.paso{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.8);border-radius:var(--radio);padding:28px 24px;text-align:center}
+.paso .num{width:52px;height:52px;border-radius:50%;background:var(--azul);color:#fff;font-family:Fredoka;font-size:1.5rem;display:grid;place-items:center;margin:0 auto 14px;animation:late 2.8s ease-in-out infinite}
+.paso:nth-child(2) .num{animation-delay:.4s}.paso:nth-child(3) .num{animation-delay:.8s}
+@keyframes late{0%,100%{box-shadow:0 0 0 6px rgba(30,143,203,.15)}50%{box-shadow:0 0 0 12px rgba(30,143,203,.05)}}
+.paso h3{font-size:1.25rem;margin-bottom:6px}
+.paso p{color:var(--suave);font-size:.97rem}
+@media(max-width:760px){.pasos{grid-template-columns:1fr}}
+
+/* ---------- Tarjetas de libros ---------- */
+.libros{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.libro{position:relative;background:rgba(255,255,255,.62);border-radius:var(--radio);overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.85);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.libro .img-marco{overflow:hidden;position:relative;display:block}
+.libro img{aspect-ratio:1/1;object-fit:cover;width:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.libro:hover img{transform:scale(1.06)}
+.libro .sello{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);color:var(--naranja-osc);font-weight:800;font-size:.78rem;padding:6px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.libro-info{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.libro h3{font-size:1.25rem}
+.libro h3 a{text-decoration:none}
+.libro .tema{color:var(--azul-osc);font-weight:600;font-size:.9rem;margin-bottom:8px}
+.libro q{color:var(--suave);font-style:italic;font-size:.93rem;margin-bottom:16px;flex:1}
+.libro-pie{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.libro-pie .precio{font-family:Fredoka;font-size:1.35rem;font-weight:600}
+.libro-botones{display:flex;gap:8px}
+@media(max-width:900px){.libros{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.libros{grid-template-columns:1fr}}
+.todos-incluyen{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.chip{background:#EAF5FB;color:var(--azul-osc);border-radius:999px;padding:7px 16px;font-weight:600;font-size:.92rem}
+.libro:hover,.paso:hover,.tarjeta:hover{box-shadow:0 18px 45px rgba(247,160,40,.28),0 0 0 2px rgba(255,210,122,.6)}
+.paso,.tarjeta{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+
+/* ---------- Combo ---------- */
+.combo{margin-top:44px;display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center;background:linear-gradient(135deg,rgba(255,241,223,.75),rgba(255,214,170,.65));border-radius:28px;padding:32px;border:2px solid rgba(255,200,140,.8);box-shadow:0 0 40px rgba(255,190,90,.25)}
+.combo img{border-radius:20px;width:100%;animation:flota 6s ease-in-out infinite}
+.combo .ahorro{display:inline-block;background:var(--naranja);color:#fff;font-weight:700;border-radius:999px;padding:5px 14px;font-size:.85rem;margin-bottom:12px}
+.combo h3{font-size:clamp(1.5rem,3.5vw,2rem);margin-bottom:10px}
+.combo ul{list-style:none;margin:14px 0 20px;display:grid;gap:6px}
+.precios{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.precios .nuevo{font-family:Fredoka;font-size:2.2rem;font-weight:700;color:var(--naranja-osc)}
+.precios .nota{color:var(--suave)}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(max-width:800px){.combo{grid-template-columns:1fr;padding:22px}}
+
+/* ---------- Historia de Juanita (foto redonda con aro dorado) ---------- */
+.historia-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:52px;align-items:center}
+.historia-grid p{margin-bottom:14px;color:#384250}
+.foto-juanita{position:relative;width:100%;max-width:420px;margin:0 auto;aspect-ratio:1/1;animation:flota 7s ease-in-out infinite}
+.foto-juanita .aro{position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(from 0deg,#FFD27A,#FFB547,#FFF1C9,#F7811E,#FFD27A);animation:gira 10s linear infinite;filter:blur(.3px)}
+.foto-juanita .aro::after{content:"";position:absolute;inset:6px;border-radius:50%;background:#FFF8EE}
+.foto-juanita .halo{position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,130,.55),rgba(255,214,130,0) 65%);animation:respira 4s ease-in-out infinite}
+.foto-juanita .recorte{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 20px 50px rgba(120,70,20,.25)}
+.foto-juanita .recorte img{width:100%;height:100%;object-fit:cover;transform:scale(1.1)}
+.foto-juanita .corazon{position:absolute;font-size:1.6rem;animation:sube 4s ease-in-out infinite}
+.foto-juanita .c1{right:2%;top:8%}.foto-juanita .c2{left:0;bottom:14%;animation-delay:1.3s;font-size:1.2rem}.foto-juanita .c3{right:10%;bottom:0;animation-delay:2.4s;font-size:1.3rem}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes respira{0%,100%{opacity:.6;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes sube{0%,100%{transform:translateY(0) scale(1);opacity:.9}50%{transform:translateY(-12px) scale(1.12);opacity:1}}
+.firma{font-family:Fredoka;font-size:1.15rem;color:var(--naranja-osc);margin:6px 0 18px}
+details.mas summary{cursor:pointer;font-weight:700;color:var(--azul-osc);margin:8px 0 12px}
+.historia-botones{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:800px){.historia-grid{grid-template-columns:1fr;gap:44px}.foto-juanita{max-width:300px}}
+
+/* ---------- Instagram ---------- */
+.ig-banda{display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:space-between;background:linear-gradient(120deg,rgba(249,162,59,.16),rgba(225,48,108,.14),rgba(155,54,183,.14));border:1px solid rgba(225,48,108,.25);border-radius:24px;padding:24px 28px;margin-top:30px}
+.ig-banda .ig-texto{display:flex;align-items:center;gap:16px}
+.ig-banda .ig-icono{width:58px;height:58px;border-radius:18px;background:linear-gradient(45deg,#F9A23B,#E1306C 45%,#9B36B7);display:grid;place-items:center;flex:none}
+.ig-banda .ig-icono svg{width:32px;height:32px;fill:#fff}
+.ig-banda strong{font-family:Fredoka;font-size:1.25rem;display:block}
+.ig-banda span{color:var(--suave);font-size:.95rem}
+
+/* ---------- Fiorecillas ---------- */
+.fior{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+.fior img{border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.18);max-width:340px;margin:0 auto;animation:flota 6s ease-in-out infinite}
+.fior ul{list-style:none;margin:16px 0 22px;display:grid;gap:8px}
+@media(max-width:800px){.fior{grid-template-columns:1fr}}
+
+/* ---------- Gratis + club ---------- */
+.dos-col{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.tarjeta{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);border-radius:24px;padding:30px}
+.tarjeta h3{font-size:1.5rem;margin-bottom:8px}
+.tarjeta p{color:var(--suave);margin-bottom:16px}
+.tarjeta ul{list-style:none;margin-bottom:22px;display:grid;gap:8px}
+.tarjeta.club{background:rgba(225,248,234,.7);border-color:rgba(191,232,207,.9)}
+.tarjeta .botones{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:800px){.dos-col{grid-template-columns:1fr}}
+
+/* ---------- Preguntas ---------- */
+.faq{max-width:760px;margin:0 auto}
+.faq details{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);border-radius:14px;margin-bottom:10px;padding:0 20px}
+.faq summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--naranja)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding-bottom:16px;color:var(--suave)}
+
+/* ---------- Pie ---------- */
+footer{background:var(--texto);color:#D5DAE1;padding:48px 0 28px;font-size:.95rem;position:relative;z-index:1}
+.pie-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;margin-bottom:28px}
+footer h4{color:#fff;font-family:Fredoka;font-weight:600;margin-bottom:10px;font-size:1.05rem}
+footer ul{list-style:none;display:grid;gap:6px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.legal{border-top:1px solid #3A4553;padding-top:18px;font-size:.85rem;color:#9AA4B1}
+@media(max-width:760px){.pie-grid{grid-template-columns:1fr}}
+
+/* ---------- Botón flotante WhatsApp ---------- */
+.wa-flotante{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--verde);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);color:#fff}
+.wa-flotante svg{width:30px;height:30px;fill:#fff}
+
+/* ---------- Aparición al bajar ---------- */
+.aparece{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.aparece.visible{opacity:1;transform:none}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .aparece{opacity:1;transform:none}
+}
