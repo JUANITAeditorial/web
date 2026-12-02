@@ -16,7 +16,8 @@ const Laminas = (function () {
     padrepio:  ["padrepio-01.png"],
     juanpablo: ["juanpablo-01.png"],
     laura:     [{ archivo: "laura-01.png", umbral: 225, cerrar: 2 }],
-    martin:    ["martin-01.png"]
+    martin:    ["martin-01.png"],
+    juana:     ["juana-01.png"]
   };
 
   return {

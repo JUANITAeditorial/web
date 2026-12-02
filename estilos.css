@@ -348,3 +348,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .aviso-grupo span::after{content:"✦";position:absolute;right:-6px;opacity:.85}
 @keyframes desplaza{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){.aviso{white-space:normal;text-align:center}.aviso-grupo[aria-hidden]{display:none}.aviso-grupo{flex-wrap:wrap;justify-content:center}}
+/* Libro nuevo y 7.º libro centrado */
+.sello-nuevo{position:absolute;right:12px;top:12px;background:linear-gradient(135deg,#E5484D,#F7811E);color:#fff;font-family:Fredoka;font-weight:700;font-size:.95rem;padding:6px 14px;border-radius:999px;box-shadow:0 6px 14px rgba(229,72,77,.4);animation:bambolea 2.2s ease-in-out infinite}
+@media(min-width:901px){.libros>.libro:last-child:nth-child(3n+1){grid-column:2}}
+@media(min-width:561px) and (max-width:900px){.libros>.libro:last-child:nth-child(2n+1){grid-column:1/-1;max-width:calc(50% - 11px);justify-self:center}}

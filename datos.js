@@ -74,6 +74,17 @@ const LIBROS = [
     youtube: "il22GlukD_0",
     color: "#1E8FCB",
     sinopsis: "Fray Martín, el santo de la escoba, que cuidaba a los enfermos y que con su ternura logró que el perro, el gato y el ratoncito comieran juntos del mismo plato sin pelear."
+  },
+  {
+    id: "juana",
+    nombre: "Santa Juana de Arco",
+    tema: "La joven valiente que confió en Dios",
+    frase: "Juana era pequeña y sintió miedo, pero dijo: «Con Dios, sí puedo».",
+    img: "card-juana-arco.jpg",
+    youtube: "oyvMS227L5Y",
+    color: "#3D4DB7",
+    nuevo: true,
+    sinopsis: "La pastorcita de Domrémy que escuchó la voz de Dios y, con apenas diecisiete años, llevó esperanza a su país con su bandera blanca de Jesús. Nunca usó la espada para pelear: enseña a los niños que, de la mano de Dios, no hay miedo ni temor."
   }
 ];
 

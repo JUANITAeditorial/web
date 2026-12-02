@@ -270,7 +270,7 @@ document.getElementById("lista-libros").innerHTML = LIBROS.map(l => `
   <article class="libro">
     <a class="img-marco" href="libro.html?s=${l.id}">
       <img src="${A}${l.img}" alt="Libro para colorear de ${l.nombre}" loading="lazy">
-      <span class="sello">🎨 Colorea y canta en línea</span>
+      <span class="sello">🎨 Colorea y canta en línea</span>${l.nuevo ? `<span class="sello-nuevo">¡Nuevo!</span>` : ""}
     </a>
     <div class="libro-info">
       <h3><a href="libro.html?s=${l.id}">${l.nombre}</a></h3>
