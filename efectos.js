@@ -17,7 +17,7 @@ const mouseFino = matchMedia("(pointer: fine)").matches;
   const cab = document.getElementById("cabecera");
   if (cab) cab.outerHTML = `
   <div class="aviso"><div class="aviso-pista">${[0, 1].map(k => `<div class="aviso-grupo"${k ? ' aria-hidden="true"' : ""}>
-    <span>🎁 Colección completa: 7 tomos + colores + caja de empaque por <strong>$110.000</strong> · <a href="${ir("#coleccion")}"${k ? ' tabindex="-1"' : ""}>Ver oferta</a></span>
+    <span>🎁 Colección completa de 6 libros por <strong>$90.000</strong> + 12 colores y caja de regalo · <a href="${ir("#coleccion")}"${k ? ' tabindex="-1"' : ""}>Ver oferta</a></span>
     <span>🎨 ¡Colorea gratis en línea mientras suena la canción de cada santo! · <a href="libro.html?s=carlo#colorear"${k ? ' tabindex="-1"' : ""}>Probar ahora</a></span>
     <span>📦 Envíos a toda Colombia</span>
     <span>💬 Únete gratis al Club de Pequeños Lectores · <a href="${ir("#club")}"${k ? ' tabindex="-1"' : ""}>Unirme</a></span>

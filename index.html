@@ -77,21 +77,21 @@
     <div class="combo" id="coleccion">
       <div class="cinta">¡OFERTA!</div>
       <div class="combo-img">
-        <img id="imgCombo" alt="Colección completa con caja de empaque y 12 colores">
-        <div class="sello-precio"><small>Los 7 por</small><strong>$110.000</strong></div>
+        <img id="imgCombo" alt="Colección completa con caja de regalo y 12 colores">
+        <div class="sello-precio"><small>Los 6 por</small><strong>$90.000</strong></div>
       </div>
       <div>
         <span class="ahorro">🎁 La mejor opción para regalar</span>
-        <h3>Colección completa: <span class="brilla">los 7 tomos</span></h3>
+        <h3>Colección completa: <span class="brilla">los 6 libros</span></h3>
         <p>Ideal para Navidad, primera comunión, cumpleaños o para la catequesis.</p>
         <div class="regalos">
-          <div class="regalo"><span>📚</span><b>7 tomos</b><small>de santos</small></div>
+          <div class="regalo"><span>📚</span><b>6 libros</b><small>de santos</small></div>
           <span class="mas">+</span>
           <div class="regalo gratis"><span>🖍️</span><b>12 colores</b><small>GRATIS</small></div>
           <span class="mas">+</span>
-          <div class="regalo gratis"><span>🎁</span><b>Caja de empaque</b><small>GRATIS</small></div>
+          <div class="regalo gratis"><span>🎁</span><b>Caja de regalo</b><small>GRATIS</small></div>
         </div>
-        <div class="precios"><span class="nuevo">$110.000</span><span class="nota">Los colores y la caja de empaque van de regalo</span></div>
+        <div class="precios"><span class="nuevo">$90.000</span><span class="nota">Los colores y la caja van de regalo</span></div>
         <a class="btn btn-wa btn-grande latido" id="waCombo" target="_blank" rel="noopener"></a>
       </div>
     </div>
@@ -245,7 +245,7 @@ document.getElementById("imgFior").src = A + "fiorecillas-front.jpg";
 
 const enlace = (id, href, html) => { const el = document.getElementById(id); el.href = href; if (html) el.innerHTML = html; };
 enlace("waHero", waLink("Hola, quiero información sobre los libros de santos"), ICONO_WA + " Pedir");
-enlace("waCombo", waLink("Hola, quiero pedir la Colección Completa de 7 tomos de santos + colores + caja de empaque ($110.000)"), ICONO_WA + " ¡Quiero la colección!");
+enlace("waCombo", waLink("Hola, quiero pedir la Colección Completa de 6 libros de santos + 12 colores + caja de regalo ($90.000)"), ICONO_WA + " ¡Quiero la colección!");
 
 /* Lluvia de chispas cuando aparece la oferta */
 if (!sinMovimiento && "IntersectionObserver" in window) {

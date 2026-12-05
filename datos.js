@@ -85,6 +85,17 @@ const LIBROS = [
     color: "#3D4DB7",
     nuevo: true,
     sinopsis: "La pastorcita de Domrémy que escuchó la voz de Dios y, con apenas diecisiete años, llevó esperanza a su país con su bandera blanca de Jesús. Nunca usó la espada para pelear: enseña a los niños que, de la mano de Dios, no hay miedo ni temor."
+  },
+  {
+    id: "angel",
+    nombre: "El Santo Ángel de la Guarda",
+    tema: "El amigo que Dios te regaló para cuidarte",
+    frase: "Ángel de mi guarda, dulce compañía, no me desampares ni de noche ni de día.",
+    img: "card-angel-guarda.jpg",
+    youtube: "doeIqV9fCg8",
+    color: "#C9821A",
+    nuevo: true,
+    sinopsis: "Desde el día en que naciste, Dios puso a tu lado un ángel que te acompaña siempre: cuando juegas, cuando estudias, cuando tienes miedo y cuando duermes. Una historia tierna para que los niños conozcan a su mejor amigo invisible, aprendan a hablarle y recen con él cada día."
   }
 ];
 
