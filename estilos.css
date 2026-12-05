@@ -99,8 +99,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,249,242,.92);backdro
 .cantar .l{color:#9B5DE5;animation-name:pop-letra,canta}
 .cantar .l:nth-child(even){color:#D6409F}
 @keyframes canta{0%,100%{scale:1}50%{scale:1.14 1.06}}
-.nota{position:absolute;top:-.15em;right:-.35em;font-size:.48em;color:#9B5DE5;opacity:0;animation:nota-sube 3.3s ease-in infinite}
-.nota.n2{right:.5em;color:#E0607E;animation-delay:1.1s}.nota.n3{right:-.9em;color:#1E8FCB;animation-delay:2.2s}
+.cantar .nota{position:absolute;top:-.15em;right:-.35em;font-size:.48em;color:#9B5DE5;opacity:0;animation:nota-sube 3.3s ease-in infinite}
+.cantar .nota.n2{right:.5em;color:#E0607E;animation-delay:1.1s}.cantar .nota.n3{right:-.9em;color:#1E8FCB;animation-delay:2.2s}
 @keyframes nota-sube{0%{opacity:0;transform:translate(0,14px) rotate(-12deg)}20%{opacity:1}100%{opacity:0;transform:translate(20px,-46px) rotate(22deg)}}
 .santos{position:relative;display:inline-block;color:#E59400;animation:resplandor 2.4s ease-in-out infinite}
 .santos::before{content:"";position:absolute;left:18%;width:64%;top:-.1em;height:.2em;border:.07em solid #FFC93C;border-radius:50%;box-shadow:0 0 14px #FFD27A,inset 0 0 8px #FFE9A8;animation:aureola 3s ease-in-out infinite}
@@ -352,3 +352,63 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .sello-nuevo{position:absolute;right:12px;top:12px;background:linear-gradient(135deg,#E5484D,#F7811E);color:#fff;font-family:Fredoka;font-weight:700;font-size:.95rem;padding:6px 14px;border-radius:999px;box-shadow:0 6px 14px rgba(229,72,77,.4);animation:bambolea 2.2s ease-in-out infinite}
 @media(min-width:901px){.libros>.libro:last-child:nth-child(3n+1){grid-column:2}}
 @media(min-width:561px) and (max-width:900px){.libros>.libro:last-child:nth-child(2n+1){grid-column:1/-1;max-width:calc(50% - 11px);justify-self:center}}
+
+/* ===== Arma tu colección (elige 6 santos) ===== */
+.caja-lado{position:relative;align-self:start}
+.caja{position:relative;background:linear-gradient(160deg,#E9B97A,#C98B4A);border-radius:22px;padding:14px 14px 18px;box-shadow:0 22px 44px rgba(120,60,10,.28),inset 0 0 0 3px rgba(255,255,255,.25);animation:flota 6s ease-in-out infinite}
+.caja::before,.caja::after{content:"";position:absolute;pointer-events:none;background:linear-gradient(90deg,#E5484D,#FF6B57);opacity:.9}
+.caja::before{left:50%;top:0;bottom:0;width:14px;translate:-50% 0}
+.caja::after{left:0;right:0;top:50%;height:14px;translate:0 -2px;opacity:0}
+.caja-tapa{position:relative;z-index:1;text-align:center;margin:0 0 12px}
+.caja-tapa span{display:inline-block;background:#fff;color:#8A4B14;font-family:Fredoka;font-weight:600;font-size:1.05rem;border-radius:999px;padding:6px 18px;box-shadow:0 4px 12px rgba(120,60,10,.2)}
+.caja-huecos{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hueco{aspect-ratio:4/3;border-radius:14px;border:3px dashed rgba(255,255,255,.75);background:rgba(255,255,255,.18);display:grid;place-items:center;color:#fff;font-family:Fredoka;font-size:1.6rem;font-weight:700;text-shadow:0 2px 6px rgba(120,60,10,.35);padding:0;overflow:hidden;position:relative}
+.hueco.lleno{border:3px solid #fff;background:#fff;cursor:pointer;box-shadow:0 6px 14px rgba(80,40,10,.25),0 0 0 3px var(--c)}
+.hueco.lleno img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:82% 35%;border-radius:0;box-shadow:none;animation:none}
+.hueco.lleno span{position:absolute;left:0;right:0;bottom:0;background:var(--c);color:#fff;font-size:.68rem;font-weight:600;line-height:1.15;padding:3px 4px;text-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hueco.lleno::after{content:"✕";position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:.7rem;display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.hueco.lleno:hover::after,.hueco.lleno:focus-visible::after{opacity:1}
+.hueco.cae{animation:cae-libro .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes cae-libro{0%{transform:translateY(-40px) scale(.6) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
+.caja.festeja{animation:festeja .8s ease}
+@keyframes festeja{0%,100%{transform:none}25%{transform:scale(1.04) rotate(-2deg)}50%{transform:scale(1.06) rotate(2deg)}75%{transform:scale(1.02) rotate(-1deg)}}
+.caja-lado .sello-precio{top:-34px;left:-22px}
+.caja-regalos{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.regalo-mini{background:#fff;border:2px dashed #2E9E5B;border-radius:999px;padding:6px 14px;font-weight:700;font-size:.9rem;box-shadow:0 6px 14px rgba(150,80,10,.12);animation:salta-icono 3s ease-in-out infinite}
+.regalo-mini+.regalo-mini{animation-delay:.6s}
+.regalo-mini b{color:#2E9E5B}
+.contador{background:#fff;border-radius:16px;padding:10px 14px;margin:14px 0 12px;box-shadow:0 6px 16px rgba(150,80,10,.1)}
+.contador-txt{font-weight:600;color:var(--suave);font-size:.95rem}
+.contador-txt b{font-family:Fredoka;font-size:1.4rem;color:var(--naranja-osc)}
+.barra-prog{height:10px;border-radius:999px;background:#F3E6D3;margin-top:6px;overflow:hidden}
+.barra-prog i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#F7811E,#FFC93C);transition:width .4s cubic-bezier(.3,1.4,.5,1)}
+.contador.lista .barra-prog i{background:linear-gradient(90deg,#2EA05A,#7BD389)}
+.contador.lista .contador-txt b,.contador.lista #faltan{color:#2E9E5B}
+.contador.sacude{animation:sacude .45s}
+@keyframes sacude{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.elige{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.santo-op{position:relative;font:inherit;border:0;padding:0 0 6px;background:#fff;border-radius:14px;cursor:pointer;box-shadow:0 4px 12px rgba(150,80,10,.12),0 0 0 2px transparent;transition:transform .2s,box-shadow .2s,opacity .2s;overflow:hidden;text-align:center}
+.santo-op:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 10px 20px rgba(150,80,10,.18),0 0 0 2px var(--c)}
+.santo-op:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.op-img{display:block;aspect-ratio:4/3;overflow:hidden}
+.op-img img{width:100%;height:100%;object-fit:cover;object-position:82% 35%;border-radius:0;box-shadow:none;animation:none;transition:transform .3s}
+.santo-op:hover .op-img img{transform:scale(1.08)}
+.op-nombre{display:block;font-weight:700;font-size:.74rem;line-height:1.15;padding:5px 4px 0;color:var(--texto)}
+.op-check{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;display:grid;place-items:center;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.8,.5,1);box-shadow:0 0 0 3px #fff}
+.santo-op[aria-pressed="true"]{box-shadow:0 0 0 3px var(--c),0 8px 18px rgba(150,80,10,.2)}
+.santo-op[aria-pressed="true"] .op-check{transform:scale(1)}
+.santo-op[aria-pressed="true"] .op-nombre{color:var(--c)}
+.santo-op.bloqueado{opacity:.5;filter:grayscale(.5)}
+.elige-acciones{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+.btn-mini{font:inherit;font-weight:700;font-size:.9rem;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;background:linear-gradient(90deg,#7A5AF8,#B57BFF);color:#fff;box-shadow:0 6px 14px rgba(122,90,248,.3);transition:transform .2s}
+.btn-mini:hover{transform:translateY(-2px) scale(1.03)}
+.btn-mini.claro{background:#fff;color:var(--suave);box-shadow:0 0 0 2px var(--borde)}
+.btn-wa.incompleto{filter:saturate(.75);opacity:.92}
+@media(max-width:800px){
+  .caja-lado .sello-precio{top:-30px;left:-8px}
+  .caja{padding:12px 10px 14px}.caja-huecos{gap:7px}.hueco{font-size:1.3rem}
+  .elige{grid-template-columns:repeat(4,1fr);gap:7px}
+  .op-nombre{font-size:.66rem}
+  .op-check{width:22px;height:22px;font-size:.8rem}
+}
+@media(max-width:480px){.elige{gap:6px}.op-nombre{font-size:.6rem;padding:4px 2px 0}.santo-op{padding-bottom:5px;border-radius:11px}.op-check{width:20px;height:20px;top:4px;right:4px;font-size:.7rem}.hueco.lleno span{font-size:.58rem}.caja-tapa{text-align:right}.caja-tapa span{font-size:.9rem}.regalo-mini{font-size:.78rem;padding:5px 10px}.caja-regalos{gap:6px}}

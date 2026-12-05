@@ -76,23 +76,32 @@
 
     <div class="combo" id="coleccion">
       <div class="cinta">¡OFERTA!</div>
-      <div class="combo-img">
-        <img id="imgCombo" alt="Colección completa con caja de regalo y 12 colores">
-        <div class="sello-precio"><small>Los 6 por</small><strong>$90.000</strong></div>
+      <div class="caja-lado">
+        <div class="caja" id="caja">
+          <div class="caja-tapa"><span>🎁 Tu colección</span></div>
+          <div class="caja-huecos" id="cajaHuecos"></div>
+        </div>
+        <div class="sello-precio"><small>6 libros por</small><strong>$90.000</strong></div>
+        <div class="caja-regalos">
+          <span class="regalo-mini">🖍️ 12 colores <b>GRATIS</b></span>
+          <span class="regalo-mini">🎁 Caja de regalo <b>GRATIS</b></span>
+        </div>
       </div>
       <div>
         <span class="ahorro">🎁 La mejor opción para regalar</span>
-        <h3>Colección completa: <span class="brilla">los 6 libros</span></h3>
-        <p>Ideal para Navidad, primera comunión, cumpleaños o para la catequesis.</p>
-        <div class="regalos">
-          <div class="regalo"><span>📚</span><b>6 libros</b><small>de santos</small></div>
-          <span class="mas">+</span>
-          <div class="regalo gratis"><span>🖍️</span><b>12 colores</b><small>GRATIS</small></div>
-          <span class="mas">+</span>
-          <div class="regalo gratis"><span>🎁</span><b>Caja de regalo</b><small>GRATIS</small></div>
+        <h3>Arma tu colección: <span class="brilla">tú eliges 6 santos</span></h3>
+        <p>Toca los santos que quieres en tu caja. Ideal para Navidad, primera comunión, cumpleaños o para la catequesis.</p>
+        <div class="contador" id="contador" aria-live="polite">
+          <div class="contador-txt"><b id="cuenta">0</b> de 6 elegidos <span id="faltan">· te faltan 6</span></div>
+          <div class="barra-prog"><i id="progreso"></i></div>
         </div>
-        <div class="precios"><span class="nuevo">$90.000</span><span class="nota">Los colores y la caja van de regalo</span></div>
-        <a class="btn btn-wa btn-grande latido" id="waCombo" target="_blank" rel="noopener"></a>
+        <div class="elige" id="elige" role="group" aria-label="Elige 6 santos para tu colección"></div>
+        <div class="elige-acciones">
+          <button type="button" class="btn-mini" id="alAzar">✨ Elígelos por mí</button>
+          <button type="button" class="btn-mini claro" id="vaciar">↺ Empezar de nuevo</button>
+        </div>
+        <div class="precios"><span class="nuevo">$90.000</span><span class="nota">6 libros + 12 colores + caja de regalo</span></div>
+        <a class="btn btn-wa btn-grande" id="waCombo" target="_blank" rel="noopener"></a>
       </div>
     </div>
   </div>
@@ -239,13 +248,95 @@
 })();
 
 /* Imágenes y enlaces */
-document.getElementById("imgCombo").src = A + "pack-coleccion-santos.jpg";
 document.getElementById("imgJuanita").src = A + "foto-juanita.jpg";
 document.getElementById("imgFior").src = A + "fiorecillas-front.jpg";
 
 const enlace = (id, href, html) => { const el = document.getElementById(id); el.href = href; if (html) el.innerHTML = html; };
 enlace("waHero", waLink("Hola, quiero información sobre los libros de santos"), ICONO_WA + " Pedir");
-enlace("waCombo", waLink("Hola, quiero pedir la Colección Completa de 6 libros de santos + 12 colores + caja de regalo ($90.000)"), ICONO_WA + " ¡Quiero la colección!");
+
+/* Arma tu colección: elige 6 de los santos */
+(function () {
+  const MAX = 6, PRECIO = "$90.000";
+  const corto = n => n.replace(/^(San|Santa|El Santo)\s+/, "");
+  const elegidos = [];
+  const $ = id => document.getElementById(id);
+  const elige = $("elige"), huecos = $("cajaHuecos"), wa = $("waCombo");
+  elige.innerHTML = LIBROS.map(l => `
+    <button type="button" class="santo-op" data-id="${l.id}" aria-pressed="false" style="--c:${l.color}">
+      <span class="op-img"><img src="${A}${l.img}" alt="" loading="lazy"></span>
+      <span class="op-nombre">${corto(l.nombre)}</span>
+      <span class="op-check" aria-hidden="true">✓</span>
+    </button>`).join("");
+
+  function chispas(el, color, n = 16) {
+    const r = el.getBoundingClientRect();
+    Particulas.rafaga(r.left + r.width / 2, r.top + r.height / 2, color, n);
+  }
+
+  function pintar(nuevoId) {
+    const n = elegidos.length;
+    huecos.innerHTML = Array.from({ length: MAX }, (_, i) => {
+      const l = LIBROS.find(x => x.id === elegidos[i]);
+      return l
+        ? `<button type="button" class="hueco lleno${l.id === nuevoId ? " cae" : ""}" data-id="${l.id}" style="--c:${l.color}" title="Quitar ${l.nombre}" aria-label="Quitar ${l.nombre}"><img src="${A}${l.img}" alt=""><span>${corto(l.nombre)}</span></button>`
+        : `<div class="hueco"><span>${i + 1}</span></div>`;
+    }).join("");
+    elige.querySelectorAll(".santo-op").forEach(b => {
+      const on = elegidos.includes(b.dataset.id);
+      b.setAttribute("aria-pressed", on);
+      b.classList.toggle("bloqueado", !on && n >= MAX);
+    });
+    $("cuenta").textContent = n;
+    $("faltan").textContent = n < MAX ? `· te faltan ${MAX - n}` : "· ¡caja completa! 🎉";
+    $("progreso").style.width = (n / MAX * 100) + "%";
+    $("contador").classList.toggle("lista", n === MAX);
+    $("vaciar").hidden = n === 0;
+    const lista = elegidos.map(id => LIBROS.find(x => x.id === id).nombre);
+    if (n === MAX) {
+      wa.href = waLink(`Hola, quiero armar mi colección de 6 libros + 12 colores + caja de regalo (${PRECIO}) con estos santos:\n${lista.map(s => "• " + s).join("\n")}`);
+      wa.innerHTML = ICONO_WA + " ¡Quiero mi colección!";
+      wa.classList.add("latido"); wa.classList.remove("incompleto");
+    } else {
+      wa.href = waLink(`Hola, quiero armar mi colección de 6 libros + 12 colores + caja de regalo (${PRECIO}).` + (n ? ` Ya elegí: ${lista.join(", ")}. ¿Me ayudan con los demás?` : " ¿Me ayudan a elegir los santos?"));
+      wa.innerHTML = ICONO_WA + (n ? ` Elige ${MAX - n} más o pídela así` : " Pedir por WhatsApp");
+      wa.classList.remove("latido"); wa.classList.add("incompleto");
+    }
+  }
+
+  function aviso() {
+    const c = $("contador");
+    c.classList.remove("sacude"); void c.offsetWidth; c.classList.add("sacude");
+    $("faltan").textContent = "· ya tienes 6, toca uno para quitarlo";
+  }
+
+  function alternar(id, origen) {
+    const i = elegidos.indexOf(id);
+    if (i >= 0) { elegidos.splice(i, 1); pintar(); return; }
+    if (elegidos.length >= MAX) { aviso(); return; }
+    elegidos.push(id);
+    pintar(id);
+    const l = LIBROS.find(x => x.id === id);
+    if (origen) chispas(origen, l.color, 14);
+    if (elegidos.length === MAX) celebrar();
+  }
+
+  function celebrar() {
+    const caja = $("caja");
+    caja.classList.remove("festeja"); void caja.offsetWidth; caja.classList.add("festeja");
+    ["#FFD27A", "#FF6B57", "#7A5AF8", "#2EA05A"].forEach((c, i) => setTimeout(() => chispas(caja, c, 26), i * 160));
+  }
+
+  let azar = [];
+  elige.addEventListener("click", e => { const b = e.target.closest(".santo-op"); if (b) alternar(b.dataset.id, b); });
+  huecos.addEventListener("click", e => { const b = e.target.closest(".hueco.lleno"); if (b) alternar(b.dataset.id); });
+  $("vaciar").addEventListener("click", () => { azar.forEach(clearTimeout); elegidos.length = 0; pintar(); });
+  $("alAzar").addEventListener("click", () => {
+    azar.forEach(clearTimeout); elegidos.length = 0; pintar();
+    const mezcla = LIBROS.map(l => l.id).sort(() => Math.random() - 0.5).slice(0, MAX);
+    azar = mezcla.map((id, i) => setTimeout(() => { elegidos.push(id); pintar(id); if (i === MAX - 1) celebrar(); }, 150 * (i + 1)));
+  });
+  pintar();
+})();
 
 /* Lluvia de chispas cuando aparece la oferta */
 if (!sinMovimiento && "IntersectionObserver" in window) {
